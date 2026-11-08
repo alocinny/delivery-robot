@@ -3,13 +3,14 @@
 Seleção: `platform:=carter_reference` ou `platform:=carter_short_range` no launch.
 Os YAML ficam juntos em `robot_fabric_description/platforms`, com `extends` e
 merge recursivo: a segunda configuração altera apenas alcance e velocidade.
-O teste mostra a resolução dos dois perfis; não demonstra um segundo robô no Isaac.
+Os testes de configuração verificam a resolução dos dois perfis. A comparação
+dos sensores no Isaac Sim requer ensaios específicos.
 
 O primeiro perfil usa o asset NVIDIA Carter provisoriamente. Os valores de
 footprint/velocidade/alcance são hipóteses de integração: `geometry_verified=false`.
 Meça o envelope do asset USD, incluindo sensores/projeções, e ajuste o footprint
 antes de validar obstáculos/passagens. Não use esses valores em hardware real.
-A fonte de geometria/juntas é o próprio asset USD; não há URDF fictício duplicando-o.
+A fonte de geometria e juntas é o próprio asset USD.
 
 ## Nova variante
 
@@ -40,8 +41,7 @@ não modifica um RTX LiDAR. O overlay limita SLAM/costmaps para o mesmo alcance.
 Câmeras/IMU/LiDAR 3D podem ser adicionados via sensor_msgs e TF. LiDAR 3D não é
 entrada direta do SLAM Toolbox 2D: seria necessário converter para LaserScan
 com pressupostos explícitos ou trocar o backend de SLAM/localização. IMU sem
-fusão não melhora odometria automaticamente. Não criamos filtros ou sensores
-vazios para antecipar essas opções.
+fusão não altera a estimativa de odometria.
 
 Todas as variantes devem documentar o dono de cada TF e manter sensor stamps no
 clock simulado. Uma mudança no mapa exige revisar as poses semânticas das estações;

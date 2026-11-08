@@ -19,7 +19,7 @@ flowchart LR
 O Isaac Sim não importa missões/navegação; os nodes ROS não importam Isaac.
 O script de inicialização do simulador é o único código que importa sua API.
 A lógica de missão conhece apenas poses no mapa e a action Nav2. O estado em
-`core.py` não depende sequer de ROS. Não há factories nem hierarquias de robôs.
+`core.py` é independente de ROS.
 
 ## TF: um publicador por aresta
 
@@ -30,10 +30,9 @@ graph LR
  base_link -->|TF físico do bridge| lidar_frame
 ```
 
-O bridge publica o TF real do modelo, incluindo sensores. Não inicializamos um
-`robot_state_publisher` com uma geometria fictícia, nem outro publicador de
-`odom -> base_link`. Se uma futura variante usar URDF/Xacro e robot_state_publisher,
-remova do bridge as mesmas arestas estáticas/articuladas. TF de roda/atuador pode
+O bridge publica o TF do modelo, incluindo sensores, e é o único responsável
+pela transformação `odom -> base_link`. Se uma futura variante usar URDF/Xacro
+e `robot_state_publisher`, remova do bridge as mesmas arestas estáticas/articuladas. TF de roda/atuador pode
 existir fora desse esquema mínimo; não interessa à missão.
 
 Todos os nodes temporais usam `use_sim_time=true`. `/clock` vem exclusivamente do
@@ -74,7 +73,7 @@ parada de emergência física estão fora deste protótipo.
 
 Interfaces próprias existem porque NavigateToPose não representa duas estações,
 confirmações e o ciclo de entrega; os serviços padrões não carregam nomes e poses
-de estações. Não usamos JSON dentro de mensagens ROS para substituir tipos.
+de estações.
 
 ## Concorrência e falhas
 

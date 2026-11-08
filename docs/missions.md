@@ -16,7 +16,7 @@ ros2 action send_goal /deliver robot_fabric_interfaces/action/Deliver \
 ```
 
 As coordenadas são exemplos de sintaxe: substitua por poses alcançáveis do seu
-mapa. Não são evidência de estações existentes numa fábrica simulada.
+mapa.
 
 Fluxo: `to_pickup → waiting_pickup → to_dropoff → waiting_dropoff → succeeded`.
 Ao chegar, confirme logicamente em outro terminal:

@@ -1,24 +1,19 @@
 # Robot Fabric · delivery-robot
 
 Workspace ROS 2 para entregas em fábrica, com navegação desacoplada da plataforma.
-O nome do repositório GitHub permanece `delivery-robot`; os pacotes usam `robot_fabric_*`.
+Os pacotes ROS usam o prefixo `robot_fabric_*`.
 
 **Estado:** implementação inicial. Missões, persistência de estações, seleção de perfis,
 launch de SLAM/Nav2 e diagnósticos estão implementados. Movimento no Isaac Sim,
 mapa por sensores e entrega física simulada ainda dependem de validação com GPU.
-Consulte os resultados efetivamente executados em [docs/validation.md](docs/validation.md).
-**Verificado aqui:** 6 pacotes próprios compilados e 30 testes aprovados, incluindo
-actions e serviços ROS reais com um Nav2 substituto de teste. O build da imagem
-completa ainda exige liberar `packages.ros.org` na rede deste ambiente.
-
-Não existe código anterior/CoppeliaSim neste checkout: o repositório estava sem commits.
+Procedimentos de teste e critérios de integração: [docs/validation.md](docs/validation.md).
 
 ## Stack e instalação
 
 Alvo: **ROS 2 Jazzy / Ubuntu 24.04** para os processos ROS; **Isaac Sim 5.1.0**
 em processo/máquina independente. Nav2 e SLAM Toolbox da distribuição Jazzy.
-Fontes verificadas, ressalvas e requisitos: [docs/versions.md](docs/versions.md).
-O host Debian não recebe pacotes Ubuntu: use o contêiner.
+Versões, compatibilidade e requisitos: [docs/versions.md](docs/versions.md).
+Em hosts que não usam Ubuntu 24.04, execute os processos ROS no contêiner.
 
 ```bash
 # Na raiz do repositório, host com Docker:
@@ -36,7 +31,7 @@ build/install/log no host. Cada terminal ROS precisa fazer os dois `source` acim
 Sem GPU é possível compilar, testar missões e inspecionar launch; isso não valida o simulador.
 Em Ubuntu 24.04 nativo, instale os mesmos pacotes listados no Dockerfile e execute o script.
 
-## Primeiro fluxo vertical
+## Fluxo de operação
 
 1. Prepare uma cena com a plataforma provisória, bridge e sensores seguindo
    [docs/isaac_sim.md](docs/isaac_sim.md). Pressione Play. Não gere mapas pela geometria USD.
@@ -76,7 +71,7 @@ na estação ROS da rede. Não é necessário instalar o simulador dentro deste 
 
 ## Organização
 
-| Pacote | Responsabilidade concreta |
+| Pacote | Responsabilidade |
 | --- | --- |
 | `robot_fabric_description` | Manifestos coesos da plataforma, asset oficial e perfis herdados |
 | `robot_fabric_sim` | Diagnóstico real de clock, sensores, odometria, movimento e TF |

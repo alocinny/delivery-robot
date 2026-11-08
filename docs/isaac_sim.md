@@ -1,9 +1,9 @@
 # Isaac Sim: integração de referência
 
-Este ambiente não possui GPU. A cena, o OmniGraph e o runner abaixo não foram
-executados aqui. Não há USD fictício apresentado como integração validada.
-A fronteira ROS, os perfis e o diagnóstico estão implementados; preparar e
-validar a cena real é requisito pendente das etapas 2–4.
+A integração requer uma instalação do Isaac Sim com GPU compatível e uma cena
+com ROS 2 Bridge, sensores e atuação configurados. O repositório fornece os
+perfis ROS, o runner e o diagnóstico; a cena USD deve ser preparada separadamente.
+A validação integrada de movimento, SLAM e navegação permanece pendente.
 
 ## Preparar a cena em uma máquina com GPU
 
@@ -22,7 +22,7 @@ validar a cena real é requisito pendente das etapas 2–4.
 4. Siga o tutorial oficial de [navegação ROS 2](https://docs.isaacsim.omniverse.nvidia.com/5.1.0/ros2_tutorials/tutorial_ros2_navigation.html)
    e o [índice ROS 2](https://docs.isaacsim.omniverse.nvidia.com/5.1.0/ros2_tutorials/ros2_landing_page.html).
    A referência é diferencial apenas neste perfil: no OmniGraph use os DOFs,
-   raio e separação de rodas do asset real. Não reutilize valores do CoppeliaSim.
+   raio e separação de rodas do asset real. Use os parâmetros geométricos do asset selecionado.
 5. Configure o grafo de clock, odometria e TF. O TF raiz navegável deve ser
    `odom -> base_link`, e o sensor deve ter TF físico até `base_link`.
    Não renomeie `chassis_link` como base_link sem conferir origem/eixos. Se
@@ -88,4 +88,4 @@ ground truth pode servir à avaliação, nunca substituir a localização operac
 - Repetição com alcance 6 m, sem modificar missão, medindo impacto em navegação.
 
 Registre rosbag de clock/scan/odom/TF, mapa, posegraph, feedback/resultados,
-parâmetros resolvidos e logs. Nenhum desses resultados foi fabricado neste projeto.
+parâmetros resolvidos e logs para documentar os resultados dos ensaios.
