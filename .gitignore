@@ -1,0 +1,11 @@
+build/
+install/
+log/
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+.runtime/
+maps/
+*.db3
+*.mcap
