@@ -1,0 +1,28 @@
+Aguardando SLAM, relogio e TF
+Sinais False False 0 None
+Sinais False True 866666666 None
+Cobertura autonoma
+Alvo de cobertura (-5, 0)
+Pose de controle -0.0 0.0 2.7
+Pose de controle -2.8 0.02 -3.13
+Alvo de cobertura (-5, -3)
+Pose de controle -5.02 -0.61 -1.58
+Alvo de cobertura (5, -3)
+Pose de controle -4.28 -2.98 -0.01
+Pose de controle -1.12 -2.99 -0.0
+Pose de controle 2.03 -2.99 -0.0
+Alvo de cobertura (5, 3.6)
+Pose de controle 4.97 -2.3 1.55
+Pose de controle 4.98 0.85 1.57
+Alvo de cobertura (-5, 3.6)
+Pose de controle 4.28 3.55 3.12
+Pose de controle 1.18 3.55 3.13
+Pose de controle -1.93 3.57 3.13
+Alvo de cobertura (-5, 0)
+Pose de controle -4.96 2.89 -1.6
+Celulas conhecidas 37750 61123
+1 Almoxarifado -> Montagem (kit) | 2 Almoxarifado -> Inspecao (amostra)
+pickup {'id': 1796005662878195200, 'ok': True, 'folga_min_m': 0.22402121703318478, 'position': [-2.73072044750714, 0.19860028939433994, 0.72]}
+block {'id': 1796005664946913800, 'ok': True, 'folga_min_m': 0.22402121703318478, 'position': [-2.733912732589009, 0.25006866554724283, 0.7300002606006784]}
+drop {'id': 1796005712374062000, 'ok': True, 'folga_min_m': 0.2013282452017715, 'position': [7.2692795524928595, 4.51860028939434, 0.24]}
+Entrega concluida amostra de inspecao Inspecao

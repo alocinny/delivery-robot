@@ -1,0 +1,9 @@
+1796007565.9179389 [INFO] [launch]: All log files can be found below C:\Users\Robo Industrial\Documents\robot-fabric-isaac\runs\20261129-235921-587\ros\2026-11-29-23-59-25-872715-PC_AeroG_IA-83156
+1796007565.9179389 [INFO] [launch]: Default logging verbosity is set to INFO
+1796007566.4873586 [INFO] [static_transform_publisher.EXE-1]: process started with pid [58264]
+1796007566.4883630 [INFO] [async_slam_toolbox_node.EXE-2]: process started with pid [72516]
+1796007566.4893708 [ERROR] [launch_ros.utilities.lifecycle_event_manager]: Failed to make transition 'TRANSITION_CONFIGURE' for LifecycleNode '/slam_toolbox'
+1796007566.7388783 [static_transform_publisher.EXE-1] [INFO] [1796007566.738725700] [chassis_lidar_front]: Spinning until stopped - publishing transform
+1796007566.7388783 [static_transform_publisher.EXE-1] translation: ('0.283198', '0.018104', '0.180890')
+1796007566.7393780 [static_transform_publisher.EXE-1] rotation: ('0.000000', '0.000000', '0.000000', '1.000000')
+1796007566.7393780 [static_transform_publisher.EXE-1] from 'chassis' to 'lidar_front'

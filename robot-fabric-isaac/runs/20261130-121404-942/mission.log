@@ -1,0 +1,9 @@
+Sinais False False 0 None
+Sinais False False 0 None
+Sinais False False 66666666 None
+Levantamento iniciado. Use automatico, explorar, girar, ir clique|x y, instalar ID, listar, cadastrar ID aqui|clique NOME, finalizar ou sair.
+Exploracao por fronteiras. Envie outro comando para interromper ao final do trecho.
+Pose de controle 5.3 -10.74 2.9
+Operacao interrompida: A* sem rota livre ate a estacao
+Sinais True True 147833333333 None
+Sinais True True 153666666666 Lookup would require extrapolation into the past.  Requested time 140.900000 but the earliest data is at time 143.649994, when looking up transform from frame [lidar_front] to frame [map]

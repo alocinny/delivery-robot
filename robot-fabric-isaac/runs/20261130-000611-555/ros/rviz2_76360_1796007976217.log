@@ -1,0 +1,14 @@
+[INFO] [1796007977.047758000] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1796007977.047892400] [rviz2]: OpenGl version: 4.6 (GLSL 4.6)
+[INFO] [1796007977.075996100] [rviz2]: Stereo is NOT SUPPORTED
+[ERROR] [1796008001.017103500] [rviz2]: Lookup would require extrapolation into the future.  Requested time 0.499969 but the latest data is at time 0.433333, when looking up transform from frame [lidar_front] to frame [map]
+[INFO] [1796008003.076543300] [rviz2]: Trying to create a map of size 303 x 174 using 1 swatches
+[INFO] [1796008013.031656400] [rviz2]: Trying to create a map of size 304 x 192 using 1 swatches
+[INFO] [1796008018.049249600] [rviz2]: Trying to create a map of size 304 x 198 using 1 swatches
+[INFO] [1796008038.071880900] [rviz2]: Trying to create a map of size 304 x 199 using 1 swatches
+[INFO] [1796008053.068491100] [rviz2]: Trying to create a map of size 305 x 199 using 1 swatches
+[INFO] [1796008088.059690000] [rviz2]: Trying to create a map of size 306 x 199 using 1 swatches
+[INFO] [1796008133.055935100] [rviz2]: Trying to create a map of size 306 x 200 using 1 swatches
+[INFO] [1796008168.110760300] [rviz2]: Trying to create a map of size 306 x 201 using 1 swatches
+[INFO] [1796008173.077668000] [rviz2]: Trying to create a map of size 306 x 199 using 1 swatches
+[INFO] [1796008218.099758400] [rviz2]: Trying to create a map of size 306 x 200 using 1 swatches

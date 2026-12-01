@@ -1,0 +1,21 @@
+Sinais False False 0 None
+Sinais False False 0 None
+Sinais False True 1183333333 None
+Levantamento iniciado. Use explorar, girar, ir clique|x y, instalar ID, listar, cadastrar ID aqui|clique NOME, finalizar ou sair.
+install {'id': 1796049913797510400, 'ok': True, 'folga_min_m': None}
+IDs vistos: [7] Areas: {}
+Area cadastrada: Recebimento
+install {'id': 1796049960284639000, 'ok': True, 'folga_min_m': None}
+IDs vistos: [7, 26] Areas: {'Recebimento': {'aruco': 7, 'centro': [0.0005645749395030753, -7.486089929823355e-08], 'raio_m': 0.45, 'marcador_m': [1.5012322369843274, 3.4086932565401933e-06]}}
+Area cadastrada: Montagem
+Mapa salvo. Use entregar ORIGEM > DESTINO. Areas: ['Recebimento', 'Montagem']
+Pose de controle 0.01 5.8 -2.01
+Robo parado em Recebimento . Carregue o robo e digite carregado.
+block {'id': 1796050004114744700, 'ok': True, 'folga_min_m': None}
+Pose de controle -0.05 0.31 2.02
+Bloqueio detectado no laser 1.43 2.62
+Travessia do corredor, antes/depois (-0.04298465266057505, 3.087151803548384) (2.40701538384727, 3.087151803548384)
+Bloqueio observado: True desvio registrado: True
+Robo parado em Montagem . Retire a carga e digite recebido.
+Entrega confirmada: Recebimento -> Montagem
+reset_block {'id': 1796050039373731900, 'ok': True, 'folga_min_m': None}

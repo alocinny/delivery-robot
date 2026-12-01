@@ -1,0 +1,21 @@
+Aguardando SLAM, relogio e TF
+Sinais False False 0 None
+Sinais False False 66666666 None
+Sinais False True 616666666 None
+Cobertura autonoma
+Exploracao (-2.499980688090791, -7.451798522577928e-08) marcadores ['Inspecao', 'Montagem']
+Exploracao (-1.76774764105716, -1.7677670274843542) marcadores ['Inspecao', 'Montagem']
+Exploracao (1.93119092088542e-05, -2.5000000745179856) marcadores ['Inspecao', 'Montagem']
+Pose de controle -0.0 0.0 -1.73
+Pose de controle 0.02 -0.04 -0.94
+Pose de controle 0.36 -0.4 -0.79
+Pose de controle 0.59 -0.63 -0.78
+Exploracao (1.7677862648755778, -1.7677670274843549) marcadores ['Inspecao', 'Montagem', 'Almoxarifado']
+Celulas conhecidas 84502 183266
+1 Almoxarifado -> Montagem (kit) | 2 Almoxarifado -> Inspecao (amostra)
+Pose de controle 1.64 -1.66 -1.15
+Pose de controle 1.61 -1.7 -2.24
+Pose de controle 1.39 -1.92 -2.16
+Pose de controle 1.23 -2.43 -1.84
+Pose de controle 1.13 -2.71 -2.0
+Pose de controle 0.99 -3.07 -2.52

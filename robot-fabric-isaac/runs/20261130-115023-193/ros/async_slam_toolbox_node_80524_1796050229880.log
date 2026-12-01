@@ -1,0 +1,4 @@
+[INFO] [1796050230.142433300] [slam_toolbox]: Configuring
+[INFO] [1796050230.208154300] [slam_toolbox]: Using solver plugin solver_plugins::CeresSolver
+[INFO] [1796050230.208320200] [slam_toolbox]: CeresSolver: Using SCHUR_JACOBI preconditioner.
+[INFO] [1796050230.219884700] [slam_toolbox]: Activating

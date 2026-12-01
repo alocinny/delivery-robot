@@ -1,0 +1,15 @@
+2026-11-30T02:20:18.616719Z  WARN ThreadId(01) zenoh_config: `routing.router.peers_failover_brokering` is deprecated and has no effect; please remove it from your configuration
+2026-11-30T02:20:18.616822Z  WARN ThreadId(01) zenoh_config: routing.peer.mode` and `routing.peer.linkstate` are deprecated and have no effect; please remove them from your configuration
+2026-11-30T02:20:19.136517Z  WARN ThreadId(01) zenoh::net::runtime::orchestrator: Scouting delay elapsed before start conditions are met.
+[WARN] [1796005219.136592900] [rmw_zenoh_cpp]: Unable to connect to a Zenoh router. Have you started a router with `ros2 run rmw_zenoh_cpp rmw_zenohd`?
+[WARN] [1796005219.136620500] [rmw_zenoh_cpp]: Unable to connect to a Zenoh router after 1 attempt(s). Please ensure that a Zenoh router is running and can be reached. You may increase the number of attempts to check for a router by setting the ZENOH_ROUTER_CHECK_ATTEMPTS environment variable. Proceeding with initialization but other peers will not discover or receive data from peers in this session until a router is started.
+[INFO] [1796005220.005455800] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1796005220.005572700] [rviz2]: OpenGl version: 4.6 (GLSL 4.6)
+[INFO] [1796005220.036876000] [rviz2]: Stereo is NOT SUPPORTED
+[ERROR] [1796005236.679295400] [rviz2]: Lookup would require extrapolation into the future.  Requested time 0.499969 but the latest data is at time 0.416667, when looking up transform from frame [lidar_front] to frame [map]
+[INFO] [1796005240.433814500] [rviz2]: Trying to create a map of size 319 x 182 using 1 swatches
+[INFO] [1796005250.426022300] [rviz2]: Trying to create a map of size 319 x 196 using 1 swatches
+[INFO] [1796005255.433744600] [rviz2]: Trying to create a map of size 320 x 198 using 1 swatches
+[INFO] [1796005265.424179500] [rviz2]: Trying to create a map of size 320 x 199 using 1 swatches
+[INFO] [1796005275.450442200] [rviz2]: Trying to create a map of size 320 x 200 using 1 swatches
+[INFO] [1796005380.474953800] [rviz2]: Trying to create a map of size 321 x 200 using 1 swatches

@@ -1,0 +1,13 @@
+Sinais False False 0 None
+Sinais False False 0 None
+Sinais False True 1650000000 None
+Levantamento iniciado. Use automatico, explorar, girar, ir clique|x y, instalar ID, listar, cadastrar ID aqui|clique NOME, finalizar ou sair.
+Exploracao por fronteiras. Envie outro comando para interromper ao final do trecho.
+Pose de controle 0.91 -0.48 0.12
+Operacao interrompida: Comandos: explorar, girar, ir clique|x y, instalar ID, listar, cadastrar ID aqui|clique NOME, finalizar, sair.
+Operacao interrompida: invalid literal for int() with base 10: 'ID'
+Operacao interrompida: ID ainda nao observado pela camera.
+install {'id': 1796051477248829700, 'ok': True, 'folga_min_m': None}
+ArUco detectado: 1
+Operacao interrompida: Comandos: explorar, girar, ir clique|x y, instalar ID, listar, cadastrar ID aqui|clique NOME, finalizar, sair.
+Area cadastrada: ponto_1

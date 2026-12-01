@@ -1,0 +1,14 @@
+[2m2026-11-30T03:03:29.134472Z[0m [33m WARN[0m ThreadId(01) [2mzenoh_config[0m[2m:[0m `routing.router.peers_failover_brokering` is deprecated and has no effect; please remove it from your configuration
+[2m2026-11-30T03:03:29.134631Z[0m [33m WARN[0m ThreadId(01) [2mzenoh_config[0m[2m:[0m routing.peer.mode` and `routing.peer.linkstate` are deprecated and have no effect; please remove them from your configuration
+[2m2026-11-30T03:03:29.135074Z[0m [32m INFO[0m ThreadId(01) [2mzenoh::net::runtime[0m[2m:[0m Using ZID: ff89c619ef99d541312384376de349fb
+[2m2026-11-30T03:03:29.143980Z[0m [32m INFO[0m ThreadId(01) [2mzenoh::net::runtime::orchestrator[0m[2m:[0m Zenoh can be reached at: tcp/[fd7a:115c:a1e0::d401:8395]:7447
+[2m2026-11-30T03:03:29.144124Z[0m [32m INFO[0m ThreadId(01) [2mzenoh::net::runtime::orchestrator[0m[2m:[0m Zenoh can be reached at: tcp/100.80.131.70:7447
+[2m2026-11-30T03:03:29.144139Z[0m [32m INFO[0m ThreadId(01) [2mzenoh::net::runtime::orchestrator[0m[2m:[0m Zenoh can be reached at: tcp/[fe80::3d55:21f1:2bdb:934c]:7447
+[2m2026-11-30T03:03:29.144143Z[0m [32m INFO[0m ThreadId(01) [2mzenoh::net::runtime::orchestrator[0m[2m:[0m Zenoh can be reached at: tcp/[fe80::8c8f:64a9:cd0b:25f5]:7447
+[2m2026-11-30T03:03:29.144146Z[0m [32m INFO[0m ThreadId(01) [2mzenoh::net::runtime::orchestrator[0m[2m:[0m Zenoh can be reached at: tcp/[fe80::3995:22b2:6071:f2b2]:7447
+[2m2026-11-30T03:03:29.144149Z[0m [32m INFO[0m ThreadId(01) [2mzenoh::net::runtime::orchestrator[0m[2m:[0m Zenoh can be reached at: tcp/[fe80::401f:5b3d:5fdd:1ec9]:7447
+[2m2026-11-30T03:03:29.144152Z[0m [32m INFO[0m ThreadId(01) [2mzenoh::net::runtime::orchestrator[0m[2m:[0m Zenoh can be reached at: tcp/[fe80::9666:bc59:bff7:d110]:7447
+[2m2026-11-30T03:03:29.144154Z[0m [32m INFO[0m ThreadId(01) [2mzenoh::net::runtime::orchestrator[0m[2m:[0m Zenoh can be reached at: tcp/[fe80::7a13:ff9:2925:9993]:7447
+[2m2026-11-30T03:03:29.144157Z[0m [32m INFO[0m ThreadId(01) [2mzenoh::net::runtime::orchestrator[0m[2m:[0m Zenoh can be reached at: tcp/10.0.15.19:7447
+[2m2026-11-30T03:03:29.144160Z[0m [32m INFO[0m ThreadId(01) [2mzenoh::net::runtime::orchestrator[0m[2m:[0m Zenoh can be reached at: tcp/172.17.32.1:7447
+Started Zenoh router with id ff89c619ef99d541312384376de349fb

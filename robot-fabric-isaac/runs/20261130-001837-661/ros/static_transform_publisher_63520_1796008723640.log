@@ -1,0 +1,4 @@
+[INFO] [1796008723.650640000] [chassis_lidar_front]: Spinning until stopped - publishing transform
+translation: ('0.283198', '0.018104', '0.180890')
+rotation: ('0.000000', '0.000000', '0.000000', '1.000000')
+from 'chassis' to 'lidar_front'

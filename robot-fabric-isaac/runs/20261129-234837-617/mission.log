@@ -1,0 +1,36 @@
+Aguardando SLAM, relogio e TF
+Sinais False False 0 None
+Sinais False False 0 None
+Sinais False False 0 None
+Sinais False False 0 None
+Sinais False False 0 None
+Sinais False False 0 None
+Sinais False False 0 None
+Sinais False True 2450000000 None
+Cobertura autonoma
+Alvo de cobertura (-5, 0)
+Pose de controle -0.01 -0.0 2.2
+Pose de controle -2.3 0.02 -3.14
+Alvo de cobertura (-5, -3)
+Pose de controle -5.0 -0.6 -1.59
+Alvo de cobertura (5, -3)
+Pose de controle -4.48 -2.98 -0.02
+Pose de controle -1.57 -2.99 -0.0
+Pose de controle 1.33 -2.98 -0.0
+Pose de controle 4.22 -2.99 -0.01
+Alvo de cobertura (5, 3.6)
+Pose de controle 4.95 -2.49 1.55
+Pose de controle 4.97 0.24 1.56
+Pose de controle 4.98 2.95 1.56
+Alvo de cobertura (-5, 3.6)
+Pose de controle 4.44 3.53 3.12
+Pose de controle 1.49 3.54 3.13
+Pose de controle -1.78 3.57 3.13
+Alvo de cobertura (-5, 0)
+Pose de controle -4.96 3.0 -1.6
+Celulas conhecidas 35898 58037
+1 Almoxarifado -> Montagem (kit) | 2 Almoxarifado -> Inspecao (amostra)
+pickup {'id': 1796007153133154200, 'ok': True, 'folga_min_m': 0.20830677221178018, 'position': [-2.73072044750714, 0.19860028939433994, 0.72]}
+block {'id': 1796007155190111900, 'ok': True, 'folga_min_m': 0.20830677221178018, 'position': [-2.7248762508332054, 0.3150083740240229, 0.7300003053572826]}
+Bloqueio detectado no laser 0.63 1.5
+Travessia do corredor, antes/depois (0.020711666153387043, 0.8377852714084462) (0.020711666153387043, 3.4877853108965233)

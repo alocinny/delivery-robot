@@ -1,0 +1,40 @@
+C:\IsaacSim-ros_workspaces\jazzy_ws\.pixi\envs\default\Lib\site-packages\launch\logging\__init__.py:149: UserWarning: Cannot create a symlink to latest log directory: [WinError 1314] O cliente não tem o privilégio necessário: 'C:\\Users\\Robo Industrial\\Documents\\robot-fabric-isaac\\runs\\20261130-122358-510\\ros\\2026-11-30-12-24-04-721788-PC_AeroG_IA-76408' -> 'C:\\Users\\Robo Industrial\\Documents\\robot-fabric-isaac\\runs\\20261130-122358-510\\ros\\latest'
+
+  warnings.warn(
+[INFO] [launch]: All log files can be found below C:\Users\Robo Industrial\Documents\robot-fabric-isaac\runs\20261130-122358-510\ros\2026-11-30-12-24-04-721788-PC_AeroG_IA-76408
+[INFO] [launch]: Default logging verbosity is set to INFO
+[2m2026-11-30T15:24:04.890206Z[0m [33m WARN[0m ThreadId(01) [2mzenoh_config[0m[2m:[0m `routing.router.peers_failover_brokering` is deprecated and has no effect; please remove it from your configuration
+[2m2026-11-30T15:24:04.890474Z[0m [33m WARN[0m ThreadId(01) [2mzenoh_config[0m[2m:[0m routing.peer.mode` and `routing.peer.linkstate` are deprecated and have no effect; please remove them from your configuration
+[INFO] [static_transform_publisher.EXE-1]: process started with pid [66576]
+[INFO] [async_slam_toolbox_node.EXE-2]: process started with pid [74812]
+[static_transform_publisher.EXE-1] [INFO] [1796052245.745062800] [chassis_lidar_front]: Spinning until stopped - publishing transform
+[static_transform_publisher.EXE-1] translation: ('0.283198', '0.018104', '0.180890')
+[static_transform_publisher.EXE-1] rotation: ('0.000000', '0.000000', '0.000000', '1.000000')
+[static_transform_publisher.EXE-1] from 'chassis' to 'lidar_front'
+[async_slam_toolbox_node.EXE-2] [INFO] [1796052245.873986900] [slam_toolbox]: Configuring
+[async_slam_toolbox_node.EXE-2] [INFO] [1796052245.936101200] [slam_toolbox]: Using solver plugin solver_plugins::CeresSolver
+[async_slam_toolbox_node.EXE-2] [INFO] [1796052245.936240700] [slam_toolbox]: CeresSolver: Using SCHUR_JACOBI preconditioner.
+[INFO] [launch.user]: [LifecycleLaunch] Slamtoolbox node is activating.
+[async_slam_toolbox_node.EXE-2] [INFO] [1796052245.946564800] [slam_toolbox]: Activating
+[async_slam_toolbox_node.EXE-2] WARNING: Logging before InitGoogleLogging() is written to STDERR
+[async_slam_toolbox_node.EXE-2] W20261130 12:40:23.620148 85300 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 20.  Bounding to maximum number available.
+[async_slam_toolbox_node.EXE-2] [INFO] [1796053226.430632900] [slam_toolbox]: Message Filter dropping message: frame 'lidar_front' at time 547.400 for reason 'discarding message because the queue is full'
+[async_slam_toolbox_node.EXE-2] W20261130 12:40:42.657588 84496 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 20.  Bounding to maximum number available.
+[async_slam_toolbox_node.EXE-2] W20261130 12:40:53.076784 84496 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 20.  Bounding to maximum number available.
+[async_slam_toolbox_node.EXE-2] W20261130 12:42:31.571532 85300 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 20.  Bounding to maximum number available.
+[async_slam_toolbox_node.EXE-2] W20261130 12:44:53.607507 84496 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 20.  Bounding to maximum number available.
+[async_slam_toolbox_node.EXE-2] W20261130 12:45:03.410884 85300 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 20.  Bounding to maximum number available.
+[async_slam_toolbox_node.EXE-2] W20261130 12:45:58.846038 84496 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 20.  Bounding to maximum number available.
+[async_slam_toolbox_node.EXE-2] W20261130 12:46:42.897650 84496 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 20.  Bounding to maximum number available.
+[async_slam_toolbox_node.EXE-2] W20261130 12:46:56.494805 85300 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 20.  Bounding to maximum number available.
+[async_slam_toolbox_node.EXE-2] W20261130 12:47:14.108409 85300 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 20.  Bounding to maximum number available.
+[async_slam_toolbox_node.EXE-2] W20261130 12:49:54.987661 84496 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 20.  Bounding to maximum number available.
+[async_slam_toolbox_node.EXE-2] W20261130 12:50:53.072870 85300 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 20.  Bounding to maximum number available.
+[async_slam_toolbox_node.EXE-2] W20261130 12:51:32.521468 84496 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 20.  Bounding to maximum number available.
+[async_slam_toolbox_node.EXE-2] [INFO] [1796053956.775973800] [slam_toolbox]: Message Filter dropping message: frame 'lidar_front' at time 963.300 for reason 'discarding message because the queue is full'
+[async_slam_toolbox_node.EXE-2] W20261130 12:53:24.259244 84496 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 20.  Bounding to maximum number available.
+[async_slam_toolbox_node.EXE-2] [INFO] [1796054011.791643900] [slam_toolbox]: Message Filter dropping message: frame 'lidar_front' at time 995.900 for reason 'discarding message because the queue is full'
+[async_slam_toolbox_node.EXE-2] W20261130 12:53:38.559160 84496 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 20.  Bounding to maximum number available.
+[async_slam_toolbox_node.EXE-2] [INFO] [1796054018.584903200] [slam_toolbox]: Message Filter dropping message: frame 'lidar_front' at time 1000.200 for reason 'discarding message because the queue is full'
+[async_slam_toolbox_node.EXE-2] W20261130 12:53:59.430700 85300 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 20.  Bounding to maximum number available.
+[async_slam_toolbox_node.EXE-2] [INFO] [1796054041.738765800] [slam_toolbox]: Message Filter dropping message: frame 'lidar_front' at time 1014.100 for reason 'discarding message because the queue is full'
