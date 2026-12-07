@@ -1,0 +1,3 @@
+2026-11-30T02:14:02.134985Z  WARN ThreadId(01) zenoh_config: `routing.router.peers_failover_brokering` is deprecated and has no effect; please remove it from your configuration
+2026-11-30T02:14:02.135094Z  WARN ThreadId(01) zenoh_config: routing.peer.mode` and `routing.peer.linkstate` are deprecated and have no effect; please remove them from your configuration
+Started Zenoh router with id 5f0961e18d1e978b4042f03922a740da

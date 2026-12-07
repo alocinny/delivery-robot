@@ -1,0 +1,9 @@
+[INFO] [1796052245.873986900] [slam_toolbox]: Configuring
+[INFO] [1796052245.936101200] [slam_toolbox]: Using solver plugin solver_plugins::CeresSolver
+[INFO] [1796052245.936240700] [slam_toolbox]: CeresSolver: Using SCHUR_JACOBI preconditioner.
+[INFO] [1796052245.946564800] [slam_toolbox]: Activating
+[INFO] [1796053226.430632900] [slam_toolbox]: Message Filter dropping message: frame 'lidar_front' at time 547.400 for reason 'discarding message because the queue is full'
+[INFO] [1796053956.775973800] [slam_toolbox]: Message Filter dropping message: frame 'lidar_front' at time 963.300 for reason 'discarding message because the queue is full'
+[INFO] [1796054011.791643900] [slam_toolbox]: Message Filter dropping message: frame 'lidar_front' at time 995.900 for reason 'discarding message because the queue is full'
+[INFO] [1796054018.584903200] [slam_toolbox]: Message Filter dropping message: frame 'lidar_front' at time 1000.200 for reason 'discarding message because the queue is full'
+[INFO] [1796054041.738765800] [slam_toolbox]: Message Filter dropping message: frame 'lidar_front' at time 1014.100 for reason 'discarding message because the queue is full'

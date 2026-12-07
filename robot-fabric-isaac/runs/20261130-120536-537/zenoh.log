@@ -1,0 +1,5 @@
+[2m2026-11-30T15:05:40.715221Z[0m [33m WARN[0m ThreadId(01) [2mzenoh_config[0m[2m:[0m `routing.router.peers_failover_brokering` is deprecated and has no effect; please remove it from your configuration
+[2m2026-11-30T15:05:40.715319Z[0m [33m WARN[0m ThreadId(01) [2mzenoh_config[0m[2m:[0m routing.peer.mode` and `routing.peer.linkstate` are deprecated and have no effect; please remove them from your configuration
+[2m2026-11-30T15:05:40.715679Z[0m [32m INFO[0m ThreadId(01) [2mzenoh::net::runtime[0m[2m:[0m Using ZID: a1404f7ce089099182a5682fc52b0ae2
+[2m2026-11-30T15:05:40.717050Z[0m [32m INFO[0m ThreadId(01) [2mzenoh::net::runtime::orchestrator[0m[2m:[0m Zenoh can be reached at: tcp/127.0.0.1:57830
+Started Zenoh router with id a1404f7ce089099182a5682fc52b0ae2

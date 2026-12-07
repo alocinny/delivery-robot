@@ -1,0 +1,16 @@
+Aguardando SLAM, relogio e TF
+Sinais False False 0 None
+Sinais False False 0 None
+Sinais False True 900000000 None
+Cobertura autonoma
+Exploracao (-2.499955892577635, -2.983007599395885e-08) marcadores ['Inspecao', 'Montagem', 'Almoxarifado']
+Exploracao (-1.7677228455440044, -1.767766982796445) marcadores ['Inspecao', 'Montagem', 'Almoxarifado']
+Celulas conhecidas 84502 188680
+1 Almoxarifado -> Montagem (kit) | 2 Almoxarifado -> Inspecao (amostra)
+pickup {'id': 1796049376448792200, 'ok': True, 'folga_min_m': None, 'position': [2.2845021338356877, -3.213795663186214, 0.72]}
+block {'id': 1796049378518143300, 'ok': True, 'folga_min_m': None, 'position': [2.150532791959693, -2.1715797162281723, 0.7299996179192667]}
+Pose de controle -0.09 -2.17 1.45
+Bloqueio detectado no laser 1.38 -0.03
+Travessia do corredor, antes/depois (0.0039687952354139355, 0.47882978362674855) (2.3539688302531427, 0.31783392645741415)
+drop {'id': 1796049413895592000, 'ok': True, 'folga_min_m': 0.6710259675928657, 'position': [2.884502142776385, 4.156204421750405, 0.24]}
+Entrega concluida kit de montagem Montagem

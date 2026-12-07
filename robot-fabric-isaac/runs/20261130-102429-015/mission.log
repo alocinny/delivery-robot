@@ -1,0 +1,21 @@
+Aguardando SLAM, relogio e TF
+Sinais False False 0 None
+Sinais False False 66666666 None
+Cobertura autonoma
+Exploracao (-2.4999880790487428, -1.49087289336969e-08) marcadores ['Montagem', 'Inspecao']
+Exploracao (-1.767755032015112, -1.7677669678750978) marcadores ['Montagem', 'Inspecao']
+Pose de controle -0.0 -0.0 -1.03
+Exploracao (1.1920951256672646e-05, -2.5000000149087294) marcadores ['Montagem', 'Inspecao']
+Pose de controle 0.01 -2.42 -0.08
+Exploracao (1.7677788739176257, -1.7677669678750985) marcadores ['Montagem', 'Inspecao']
+Exploracao (2.5000119209512572, -1.4908729852182e-08) marcadores ['Montagem', 'Inspecao']
+Exploracao (1.7677788739176266, 1.7677669380576393) marcadores ['Montagem', 'Inspecao']
+Exploracao (1.1920951257897293e-05, 2.4999999850912706) marcadores ['Montagem', 'Inspecao']
+Exploracao (-1.7677550320151094, 1.7677669380576417) marcadores ['Montagem', 'Inspecao']
+Pose de controle -1.71 1.71 -3.04
+Obstaculo (-2.102919092536707, 1.7127447528825144) (-1.7081916454407529, 1.7013372667487259, -3.067203141049538) [0.40195367 0.40745769 0.41697669 0.42800915 0.45675112 0.46414581] 0.05000000074505806
+Pose de controle -1.61 1.37 2.64
+Pose de controle -1.57 2.47 -2.58
+Obstaculo (-2.02541542770671, 1.8627447551176886) (-1.2778810908354712, 2.6291184114636357, -2.6437182888352515) [0.49186379 0.49677047 0.50080562 0.50958216 0.54056389 0.55601829] 0.05000000074505806
+Pose de controle -1.63 2.49 2.08
+Pose de controle -1.0 3.1 -0.4

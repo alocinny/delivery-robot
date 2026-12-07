@@ -1,0 +1,21 @@
+Sinais False False 0 None
+Sinais False False 0 None
+Sinais False True 433333333 None
+ArUco detectado: 18
+Levantamento iniciado. Use automatico, explorar, girar, ir clique|x y, instalar ID, listar, cadastrar ID aqui|clique NOME, finalizar ou sair.
+IDs vistos: [18] Areas: {}
+Area cadastrada: Origem
+ArUco detectado: 43
+Ponto selecionado no RViz: (0.0, 5.85)
+Area cadastrada: Destino
+Mapa salvo. Use entregar ORIGEM > DESTINO. Areas: ['Origem', 'Destino']
+Pose de controle 0.06 5.83 -1.02
+Robo parado em Origem . Carregue o robo e digite carregado.
+block {'id': 1796050815979644700, 'ok': True, 'folga_min_m': None}
+Pose de controle 0.08 0.2 1.97
+Bloqueio detectado no laser 1.61 2.59
+Travessia do corredor, antes/depois (0.09798556970365446, 3.0867304610953816) (2.5479856062114994, 3.0867304610953816)
+Bloqueio observado: True desvio registrado: True
+Robo parado em Destino . Retire a carga e digite recebido.
+Entrega confirmada: Origem -> Destino
+reset_block {'id': 1796050855249052400, 'ok': True, 'folga_min_m': None}

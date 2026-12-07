@@ -1,0 +1,5 @@
+[INFO] [1796004347.090994100] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1796004347.091120400] [rviz2]: OpenGl version: 4.6 (GLSL 4.6)
+[INFO] [1796004347.124536700] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1796004457.550369600] [rviz2]: Trying to create a map of size 318 x 182 using 1 swatches
+[INFO] [1796004462.953731400] [rviz]: Message Filter dropping message: frame 'lidar_front' at time 1.500 for reason 'discarding message because the queue is full'

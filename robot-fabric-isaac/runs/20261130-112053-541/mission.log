@@ -1,0 +1,16 @@
+Aguardando SLAM, relogio e TF
+Sinais False False 0 None
+Sinais False False 0 None
+Sinais False True 1666666666 None
+Cobertura autonoma
+Exploracao (-2.4999253749598735, -4.480340134318804e-08) marcadores ['Inspecao', 'Montagem', 'Almoxarifado']
+Celulas conhecidas 80877 204726
+1 Almoxarifado -> Montagem (kit) | 2 Almoxarifado -> Inspecao (amostra)
+Pose de controle -2.05 -0.14 -0.77
+pickup {'id': 1796048526624685600, 'ok': True, 'folga_min_m': None, 'position': [1.684473631502776, -3.2072020471626206, 0.72]}
+block {'id': 1796048528688311900, 'ok': True, 'folga_min_m': None, 'position': [1.4944079861773552, -2.198756162168281, 0.7299997241727414]}
+Pose de controle -0.83 -2.25 1.24
+Bloqueio detectado no laser 0.94 0.13
+Travessia do corredor, antes/depois (-0.4687167077147034, 0.5203145080652583) (-2.8687167434774903, 0.5203145080652583)
+Pose de controle -0.83 -2.07 1.76
+Pose de controle -1.04 -1.95 1.99

@@ -1,0 +1,74 @@
+Sinais False False 0 None
+Sinais False False 0 None
+Sinais False True 1116666666 None
+Levantamento iniciado. Use automatico, explorar, girar, ir clique|x y, instalar ID, listar, cadastrar ID aqui|clique NOME, finalizar ou sair.
+Exploracao por fronteiras. Envie outro comando para interromper ao final do trecho.
+Pose de controle -8.71 15.83 -1.37
+Operacao interrompida: ID ainda nao observado pela camera.
+install {'id': 1796052495692019600, 'ok': True, 'folga_min_m': None}
+ArUco detectado: 1
+Operacao interrompida: Selecione Publish Point no RViz e clique no mapa.
+Ponto selecionado no RViz: (0.10010794550180435, 0.08759543299674988)
+Operacao interrompida: Escolha uma area a ate 3 m do marcador observado.
+Operacao interrompida: ID ainda nao observado pela camera.
+Area cadastrada: Montagem
+Exploracao por fronteiras. Envie outro comando para interromper ao final do trecho.
+Pose de controle -11.22 15.15 -1.4
+Pose de controle -11.18 5.64 -0.73
+Operacao interrompida: A* sem rota livre ate a estacao
+Operacao interrompida: A* sem rota livre ate a estacao
+Exploracao por fronteiras. Envie outro comando para interromper ao final do trecho.
+Operacao interrompida: A* sem rota livre ate a estacao
+Operacao interrompida: A* sem rota livre ate a estacao
+Exploracao por fronteiras. Envie outro comando para interromper ao final do trecho.
+Operacao interrompida: A* sem rota livre ate a estacao
+Exploracao por fronteiras. Envie outro comando para interromper ao final do trecho.
+Pose de controle -4.96 -11.07 1.01
+Exploracao por fronteiras. Envie outro comando para interromper ao final do trecho.
+Pose de controle 8.39 0.44 -1.77
+Operacao interrompida: A* sem rota livre ate a estacao
+ArUco detectado: 17
+Pose de controle -3.62 13.76 2.75
+Exploracao por fronteiras. Envie outro comando para interromper ao final do trecho.
+Operacao interrompida: Comandos: explorar, girar, ir clique|x y, instalar ID, listar, cadastrar ID aqui|clique NOME, finalizar, sair.
+Exploracao por fronteiras. Envie outro comando para interromper ao final do trecho.
+Operacao interrompida: A* sem rota livre ate a estacao
+Operacao interrompida: A* sem rota livre ate a estacao
+Exploracao por fronteiras. Envie outro comando para interromper ao final do trecho.
+Operacao interrompida: A* sem rota livre ate a estacao
+install {'id': 1796053420543363000, 'ok': True, 'folga_min_m': None}
+ArUco detectado: 2
+Area cadastrada: Recebimento
+Mapa salvo. Use entregar ORIGEM > DESTINO. Areas: ['Montagem', 'Recebimento']
+Pose de controle -6.39 -3.82 0.95
+Pose de controle -6.12 13.55 2.75
+Robo parado em Montagem . Carregue o robo e digite carregado.
+block {'id': 1796053591469259300, 'ok': True, 'folga_min_m': None}
+Pose de controle -9.69 14.87 -0.12
+Bloqueio detectado no laser -7.55 6.57
+Travessia do corredor, antes/depois (-6.388456106516681, 6.951483170420774) (-9.938456159415804, 6.951483170420774)
+Pose de controle -9.57 14.74 -2.3
+Bloqueio observado: True desvio registrado: True
+Robo parado em Recebimento . Retire a carga e digite recebido.
+Entrega confirmada: Montagem -> Recebimento
+reset_block {'id': 1796053684073679200, 'ok': True, 'folga_min_m': None}
+Operacao interrompida: Use entregar ORIGEM > DESTINO.
+Robo parado em Recebimento . Carregue o robo e digite carregado.
+block {'id': 1796053727809477800, 'ok': True, 'folga_min_m': None}
+Pose de controle -6.4 -3.65 1.18
+Bloqueio detectado no laser -5.45 5.13
+Travessia do corredor, antes/depois (-6.622840335701783, 5.534262157326399) (-9.172840373699744, 5.534262157326399)
+Pose de controle -8.46 0.89 2.51
+Pose de controle -8.91 8.14 3.14
+Pose de controle -9.36 8.21 1.08
+reset_block {'id': 1796053812680665500, 'ok': True, 'folga_min_m': None}
+Operacao interrompida: A* sem rota livre ate a estacao
+Operacao interrompida: Use entregar ORIGEM > DESTINO.
+Robo parado em Recebimento . Carregue o robo e digite carregado.
+block {'id': 1796053939293952700, 'ok': True, 'folga_min_m': None}
+Pose de controle -6.48 -3.48 1.38
+Bloqueio detectado no laser -5.44 7.19
+Travessia do corredor, antes/depois (-6.287841341295351, 7.569082332510815) (-9.087841383018603, 7.569082332510815)
+Pose de controle -8.47 10.98 2.47
+Bloqueio observado: True desvio registrado: True
+Robo parado em Montagem . Retire a carga e digite recebido.

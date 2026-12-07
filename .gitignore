@@ -9,3 +9,6 @@ __pycache__/
 maps/
 *.db3
 *.mcap
+
+# Saidas locais do simulador Isaac
+/robot-fabric-isaac/runs/

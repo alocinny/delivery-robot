@@ -1,0 +1,32 @@
+Aguardando SLAM, relogio e TF
+Sinais False False 0 None
+Sinais False False 0 None
+Sinais False False 0 None
+Sinais False False 0 None
+Sinais False False 0 None
+Sinais False False 0 None
+Sinais False False 0 None
+Sinais False False 0 None
+Sinais False False 0 None
+Sinais False False 0 None
+Sinais False False 66666666 None
+Sinais False False 66666666 None
+Sinais False False 66666666 None
+Sinais False False 66666666 None
+Sinais False False 66666666 None
+Sinais False False 66666666 None
+Sinais False True 1200000000 None
+Cobertura autonoma
+Exploracao (-2.499956846251601, -1.4928315985880382e-08) marcadores ['Inspecao', 'Montagem', 'Almoxarifado']
+Exploracao (-1.7677237992179704, -1.767766967894685) marcadores ['Inspecao', 'Montagem', 'Almoxarifado']
+Celulas conhecidas 84425 187559
+1 Almoxarifado -> Montagem (kit) | 2 Almoxarifado -> Inspecao (amostra)
+Pose de controle -1.63 -1.66 -1.15
+pickup {'id': 1796046427712938600, 'ok': True, 'folga_min_m': None, 'position': [2.234502646192718, -3.8137955722256254, 0.72]}
+block {'id': 1796046429792580600, 'ok': True, 'folga_min_m': None, 'position': [1.9365939403198207, -2.6375085742773443, 0.7299996193930476]}
+Pose de controle -0.32 -2.83 0.63
+Bloqueio detectado no laser 2.75 -1.39
+Travessia do corredor, antes/depois (1.606097833184343, -0.40812454049006597) (-0.5939021995982117, 0.5418754736660372)
+Pose de controle -0.1 -2.4 1.93
+drop {'id': 1796046487422202900, 'ok': True, 'folga_min_m': 0.6062521943793624, 'position': [5.034502687915969, 2.6562044992999487, 0.24]}
+Entrega concluida amostra de inspecao Inspecao

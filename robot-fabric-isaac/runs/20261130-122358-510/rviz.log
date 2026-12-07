@@ -1,0 +1,49 @@
+[2m2026-11-30T15:24:04.142705Z[0m [33m WARN[0m ThreadId(01) [2mzenoh_config[0m[2m:[0m `routing.router.peers_failover_brokering` is deprecated and has no effect; please remove it from your configuration
+[2m2026-11-30T15:24:04.142818Z[0m [33m WARN[0m ThreadId(01) [2mzenoh_config[0m[2m:[0m routing.peer.mode` and `routing.peer.linkstate` are deprecated and have no effect; please remove them from your configuration
+[INFO] [1796052245.068883400] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1796052245.069040000] [rviz2]: OpenGl version: 4.6 (GLSL 4.6)
+[INFO] [1796052245.095815600] [rviz2]: Stereo is NOT SUPPORTED
+[ERROR] [1796052273.809120800] [rviz2]: Lookup would require extrapolation into the future.  Requested time 0.499969 but the latest data is at time 0.416667, when looking up transform from frame [lidar_front] to frame [map]
+[INFO] [1796052276.030664600] [rviz2]: Trying to create a map of size 398 x 608 using 1 swatches
+[INFO] [1796052296.001318600] [rviz2]: Trying to create a map of size 399 x 609 using 1 swatches
+[INFO] [1796052306.005015500] [rviz2]: Trying to create a map of size 401 x 609 using 1 swatches
+[INFO] [1796052310.970259100] [rviz2]: Trying to create a map of size 402 x 610 using 1 swatches
+[INFO] [1796052321.007269100] [rviz2]: Trying to create a map of size 403 x 611 using 1 swatches
+[INFO] [1796052346.042308000] [rviz2]: Trying to create a map of size 407 x 611 using 1 swatches
+[INFO] [1796052406.036194500] [rviz2]: Trying to create a map of size 407 x 612 using 1 swatches
+[INFO] [1796052441.072197000] [rviz2]: Trying to create a map of size 409 x 612 using 1 swatches
+[INFO] [1796052466.033790500] [rviz2]: Trying to create a map of size 412 x 612 using 1 swatches
+[INFO] [1796052621.083563900] [rviz2]: Trying to create a map of size 414 x 612 using 1 swatches
+[INFO] [1796052651.098428100] [rviz2]: Trying to create a map of size 473 x 684 using 1 swatches
+[INFO] [1796052681.063409000] [rviz2]: Trying to create a map of size 490 x 686 using 1 swatches
+[INFO] [1796052716.098094600] [rviz2]: Trying to create a map of size 498 x 690 using 1 swatches
+[INFO] [1796052721.064286000] [rviz2]: Trying to create a map of size 537 x 690 using 1 swatches
+[INFO] [1796052741.094743900] [rviz2]: Trying to create a map of size 559 x 690 using 1 swatches
+[INFO] [1796052746.125738800] [rviz2]: Trying to create a map of size 568 x 690 using 1 swatches
+[INFO] [1796052751.086906000] [rviz2]: Trying to create a map of size 573 x 693 using 1 swatches
+[INFO] [1796052846.107403000] [rviz2]: Trying to create a map of size 574 x 693 using 1 swatches
+[INFO] [1796052941.113695300] [rviz2]: Trying to create a map of size 575 x 693 using 1 swatches
+[INFO] [1796053051.171717200] [rviz2]: Trying to create a map of size 575 x 694 using 1 swatches
+[INFO] [1796053166.146675200] [rviz2]: Trying to create a map of size 575 x 704 using 1 swatches
+[INFO] [1796053186.180789800] [rviz2]: Trying to create a map of size 576 x 705 using 1 swatches
+[INFO] [1796053196.159107700] [rviz2]: Trying to create a map of size 577 x 705 using 1 swatches
+[INFO] [1796053206.154606200] [rviz2]: Trying to create a map of size 579 x 705 using 1 swatches
+[INFO] [1796053211.164642500] [rviz2]: Trying to create a map of size 581 x 705 using 1 swatches
+[INFO] [1796053226.398631900] [rviz2]: Trying to create a map of size 506 x 676 using 1 swatches
+[INFO] [1796053356.265356900] [rviz2]: Trying to create a map of size 478 x 658 using 1 swatches
+[INFO] [1796053496.249854300] [rviz2]: Trying to create a map of size 481 x 659 using 1 swatches
+[INFO] [1796053506.279320100] [rviz2]: Trying to create a map of size 470 x 656 using 1 swatches
+[INFO] [1796053561.296601800] [rviz2]: Trying to create a map of size 473 x 652 using 1 swatches
+[INFO] [1796053606.299143400] [rviz2]: Trying to create a map of size 474 x 651 using 1 swatches
+[INFO] [1796053621.305578400] [rviz2]: Trying to create a map of size 475 x 650 using 1 swatches
+[INFO] [1796053636.318397200] [rviz2]: Trying to create a map of size 482 x 649 using 1 swatches
+[INFO] [1796053796.333420500] [rviz2]: Trying to create a map of size 489 x 666 using 1 swatches
+[INFO] [1796053811.357355800] [rviz2]: Trying to create a map of size 490 x 666 using 1 swatches
+[INFO] [1796053861.339389700] [rviz2]: Trying to create a map of size 497 x 666 using 1 swatches
+[INFO] [1796053871.368088900] [rviz2]: Trying to create a map of size 497 x 677 using 1 swatches
+[INFO] [1796053876.333694600] [rviz2]: Trying to create a map of size 497 x 682 using 1 swatches
+[INFO] [1796053881.357979100] [rviz2]: Trying to create a map of size 497 x 688 using 1 swatches
+[INFO] [1796053886.371621500] [rviz2]: Trying to create a map of size 501 x 689 using 1 swatches
+[INFO] [1796053896.352294400] [rviz2]: Trying to create a map of size 491 x 671 using 1 swatches
+[INFO] [1796054021.736845200] [rviz2]: Trying to create a map of size 488 x 666 using 1 swatches
+[INFO] [1796054041.739968000] [rviz2]: Trying to create a map of size 487 x 665 using 1 swatches

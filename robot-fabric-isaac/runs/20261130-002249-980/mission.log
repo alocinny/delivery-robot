@@ -1,0 +1,13 @@
+Aguardando SLAM, relogio e TF
+Sinais False False 0 None
+Sinais False False 66666666 None
+Sinais False True 1300000000 None
+Cobertura autonoma
+Exploracao (-2.4999492168533273, -2.983429274322316e-08) marcadores []
+Exploracao (-1.7677161698196968, -1.7677669828006617) marcadores []
+Pose de controle 0.0 -0.0 -1.28
+Exploracao (5.078314667205053e-05, -2.5000000298342933) marcadores ['Montagem']
+Pose de controle 0.0 -2.37 -0.25
+Exploracao (1.767817736113041, -1.7677669828006624) marcadores ['Montagem']
+Exploracao (2.5000507831466727, -2.983429366170826e-08) marcadores ['Montagem', 'Inspecao']
+Exploracao (1.7678177361130418, 1.7677669231320754) marcadores ['Montagem', 'Inspecao']

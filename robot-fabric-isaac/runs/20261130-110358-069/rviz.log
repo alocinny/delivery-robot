@@ -1,0 +1,11 @@
+2026-11-30T14:04:02.617950Z  WARN ThreadId(01) zenoh_config: `routing.router.peers_failover_brokering` is deprecated and has no effect; please remove it from your configuration
+2026-11-30T14:04:02.618050Z  WARN ThreadId(01) zenoh_config: routing.peer.mode` and `routing.peer.linkstate` are deprecated and have no effect; please remove them from your configuration
+[INFO] [1796047443.527802400] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1796047443.527964300] [rviz2]: OpenGl version: 4.6 (GLSL 4.6)
+[INFO] [1796047443.556868900] [rviz2]: Stereo is NOT SUPPORTED
+[ERROR] [1796047471.874637800] [rviz2]: Lookup would require extrapolation into the future.  Requested time 0.499969 but the latest data is at time 0.416667, when looking up transform from frame [lidar_front] to frame [map]
+[INFO] [1796047474.583569100] [rviz2]: Trying to create a map of size 398 x 608 using 1 swatches
+[INFO] [1796047494.601775900] [rviz2]: Trying to create a map of size 399 x 609 using 1 swatches
+[INFO] [1796047504.583835400] [rviz2]: Trying to create a map of size 400 x 611 using 1 swatches
+[INFO] [1796047509.598361600] [rviz2]: Trying to create a map of size 403 x 611 using 1 swatches
+[INFO] [1796047564.615183100] [rviz2]: Trying to create a map of size 416 x 613 using 1 swatches

@@ -1,0 +1,3 @@
+[2m2026-11-30T15:24:04.472283Z[0m [33m WARN[0m ThreadId(01) [2mzenoh_config[0m[2m:[0m `routing.router.peers_failover_brokering` is deprecated and has no effect; please remove it from your configuration
+[2m2026-11-30T15:24:04.472384Z[0m [33m WARN[0m ThreadId(01) [2mzenoh_config[0m[2m:[0m routing.peer.mode` and `routing.peer.linkstate` are deprecated and have no effect; please remove them from your configuration
+Primeira leitura das rodas ['left_wheel_joint', 'right_wheel_joint', 'left_swivel_joint', 'right_swivel_joint', 'lift_joint', 'left_caster_joint', 'right_caster_joint'] 0.06666667

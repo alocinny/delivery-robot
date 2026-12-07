@@ -1,90 +1,47 @@
-# Robot Fabric · delivery-robot
+# Delivery Robot
 
-Workspace ROS 2 para entregas em fábrica, com navegação desacoplada da plataforma.
-Os pacotes ROS usam o prefixo `robot_fabric_*`.
+Quando um setor precisa de uma peça que está em outro, alguém tem de parar o que está fazendo para buscá-la. O Delivery Robot assume esse trajeto em um galpão simulado no Isaac Sim. O iw_hub mapeia os corredores com o LiDAR, a câmera ajuda a identificar as estações e o operador pede a entrega pelo nome de cada setor.
 
-**Estado:** implementação inicial. Missões, persistência de estações, seleção de perfis,
-launch de SLAM/Nav2 e diagnósticos estão implementados. Movimento no Isaac Sim,
-mapa por sensores e entrega física simulada ainda dependem de validação com GPU.
-Procedimentos de teste e critérios de integração: [docs/validation.md](docs/validation.md).
+## Nós do MVP
 
-## Stack e instalação
+```mermaid
+flowchart LR
+    Isaac["Isaac Sim · iw_hub e ROS 2 Bridge"]
+    Odom["wheel_odometry"]
+    Slam["slam_toolbox"]
+    Frames["chassis_lidar_front"]
+    Nav["factory_navigation"]
+    Rviz["rviz2"]
 
-Alvo: **ROS 2 Jazzy / Ubuntu 24.04** para os processos ROS; **Isaac Sim 5.1.0**
-em processo/máquina independente. Nav2 e SLAM Toolbox da distribuição Jazzy.
-Versões, compatibilidade e requisitos: [docs/versions.md](docs/versions.md).
-Em hosts que não usam Ubuntu 24.04, execute os processos ROS no contêiner.
-
-```bash
-# Na raiz do repositório, host com Docker:
-./scripts/container.sh
-# Dentro do contêiner, em /ws:
-./scripts/build_and_test.sh
-source /opt/ros/jazzy/setup.bash
-source install/setup.bash
-export ROS_DOMAIN_ID=42
+    Isaac -->|/wheel_states| Odom
+    Isaac -->|/scan_front e /clock| Slam
+    Isaac -->|/scan_front| Nav
+    Odom -->|/tf| Slam
+    Odom -->|/odom e /tf| Nav
+    Frames -->|/tf_static| Slam
+    Frames -->|/tf_static| Nav
+    Slam -->|/map e /tf| Nav
+    Slam -->|/map| Rviz
+    Rviz -->|/clicked_point| Nav
+    Nav -->|/plan e /trail| Rviz
+    Nav -->|/cmd_vel| Isaac
 ```
 
-O Dockerfile fixa o digest da imagem base; os pacotes apt recebem correções Jazzy.
-Não é um lock de todas as versões binárias. O contêiner monta o workspace e mantém
-build/install/log no host. Cada terminal ROS precisa fazer os dois `source` acima.
-Sem GPU é possível compilar, testar missões e inspecionar launch; isso não valida o simulador.
-Em Ubuntu 24.04 nativo, instale os mesmos pacotes listados no Dockerfile e execute o script.
+O nó `factory_navigation` roda no mesmo processo que lê os comandos do operador. Ele recebe o mapa do SLAM Toolbox, consulta as leituras do LiDAR e envia as velocidades para o iw_hub. O RViz mostra o mapa e o trajeto e permite escolher pontos com **Publish Point**.
 
-## Fluxo de operação
+## Como executar
 
-1. Prepare uma cena com a plataforma provisória, bridge e sensores seguindo
-   [docs/isaac_sim.md](docs/isaac_sim.md). Pressione Play. Não gere mapas pela geometria USD.
-2. Antes de mapear, valide os streams reais:
+No Windows, o launcher usa o Pixi em `%LOCALAPPDATA%\pixi\bin\pixi.exe` e o manifesto ROS 2 Jazzy em `C:\IsaacSim-ros_workspaces\jazzy_ws\pixi.toml`. O ambiente Pixi deve definir `isaac_sim_package_path` com o caminho do Isaac Sim. O galpão de empilhadeiras vem do catálogo da NVIDIA.
 
-   ```bash
-   ros2 run robot_fabric_sim check_bridge
-   ros2 launch robot_fabric_bringup robot_fabric.launch.py mode:=mapping
-   # Em outro terminal: condução supervisionada (controle ativo apenas neste terminal).
-   ros2 run teleop_twist_keyboard teleop_twist_keyboard
-   ```
+Abra o PowerShell na raiz do repositório e rode o comando abaixo. A opção `-TestarBloqueio` coloca uma barreira durante o transporte para o robô recalcular a rota quando houver outra passagem.
 
-3. Dirija observando o LiDAR e o mapa no RViz. Salve **ocupação e posegraph**:
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\run-mvp.ps1" -Mapa Empilhadeiras -TestarBloqueio
+```
 
-   ```bash
-   python3 scripts/save_map.py /ws/maps/factory
-   ```
+1. No terminal do MVP, digite `automatico` para começar o levantamento. Acompanhe o mapa no RViz.
+2. Passe perto das placas ArUco que identificam os setores. Use **Publish Point** para marcar a área de parada no mapa e digite, por exemplo, `cadastrar 7 clique Recebimento`, usando o ID da placa vista pela câmera.
+3. Cadastre pelo menos duas áreas e digite `finalizar`. Se você cadastrou Recebimento e Montagem, digite `entregar Recebimento > Montagem`.
+4. Digite `carregado` após colocar a peça na origem e `recebido` após retirá-la no destino. Digite `sair` para encerrar.
 
-   Para continuar o mapeamento, pare o launch anterior e inicie com
-   `mode:=mapping posegraph:=/ws/maps/factory`. O robô deve estar na pose inicial
-   do grafo (`map_start_at_dock`); relocalização arbitrária do grafo não está implementada.
-4. Pare o modo mapping e a teleoperação. Inicialize a operação:
-
-   ```bash
-   ros2 launch robot_fabric_bringup robot_fabric.launch.py \
-     mode:=operation map:=/ws/maps/factory.yaml
-   ```
-
-5. No RViz, informe a pose inicial AMCL com **2D Pose Estimate**. Verifique TF e
-   sensores com `ros2 run robot_fabric_sim check_bridge --ros-args -p require_map:=true`.
-   Teste uma meta Nav2 antes da entrega. Não execute SLAM e AMCL simultaneamente.
-6. Cadastre estações e solicite uma entrega conforme [docs/missions.md](docs/missions.md).
-
-`rviz:=false` permite execução sem display. O contêiner padrão é para headless;
-para RViz é necessário disponibilizar um display gráfico autorizado, ou executar RViz
-na estação ROS da rede. Não é necessário instalar o simulador dentro deste contêiner.
-
-## Organização
-
-| Pacote | Responsabilidade |
-| --- | --- |
-| `robot_fabric_description` | Manifestos coesos da plataforma, asset oficial e perfis herdados |
-| `robot_fabric_sim` | Diagnóstico real de clock, sensores, odometria, movimento e TF |
-| `robot_fabric_bringup` | Seleção de plataforma e composição dos modos |
-| `robot_fabric_navigation` | Overlays dos parâmetros oficiais Nav2, SLAM e RViz |
-| `robot_fabric_missions` | Estações persistentes, estados de entrega, cancelamento e Nav2 action client |
-| `robot_fabric_interfaces` | Action de entrega e serviços de estações com tipos explícitos |
-
-[Arquitetura e contratos](docs/architecture.md) · [Variantes e sensores](docs/platforms.md) ·
-[Isaac Sim](docs/isaac_sim.md) · [Missões](docs/missions.md) · [Validação](docs/validation.md)
-
-SLAM estima trajetória e mapa a partir de sensores. **Exploração autônoma não está
-implementada**: será outro consumidor das ações Nav2, com arbitragem de metas,
-sem alterar o gerenciador de entregas. A plataforma Carter e seus parâmetros são
-provisórios, não uma escolha mecânica. Ackermann/omnidirecional requerem perfis,
-controladores e adaptação próprios; não são suportados apenas trocando um nome.
+O [guia do MVP](robot-fabric-isaac/README.md) detalha o levantamento e a entrega. A [arquitetura dos pacotes ROS 2](docs/architecture.md) descreve o fluxo com Nav2 que fica em `src/`.

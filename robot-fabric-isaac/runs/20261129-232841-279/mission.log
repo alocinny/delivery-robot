@@ -1,0 +1,31 @@
+Aguardando SLAM, relogio e TF
+Sinais False False 0 None
+Sinais False True 1433333333 None
+Cobertura autonoma
+Alvo de cobertura (-5, 0)
+Pose de controle -0.01 0.0 2.14
+Pose de controle -2.41 0.02 -3.13
+Alvo de cobertura (-5, -3)
+Pose de controle -5.01 -0.56 -1.59
+Alvo de cobertura (5, -3)
+Pose de controle -4.37 -2.98 -0.02
+Pose de controle -1.41 -2.99 -0.0
+Pose de controle 1.59 -2.99 -0.0
+Pose de controle 4.53 -2.99 0.0
+Alvo de cobertura (5, 3.6)
+Pose de controle 4.97 -2.4 1.54
+Pose de controle 4.98 0.75 1.56
+Alvo de cobertura (-5, 3.6)
+Pose de controle 4.18 3.54 3.13
+Pose de controle 0.82 3.55 3.13
+Pose de controle -2.54 3.58 3.13
+Alvo de cobertura (-5, 0)
+Pose de controle -4.98 2.8 -1.59
+Celulas conhecidas 37750 61161
+1 Almoxarifado -> Montagem (kit) | 2 Almoxarifado -> Inspecao (amostra)
+pickup {'id': 1796005913806351500, 'ok': True, 'folga_min_m': 0.23543712218741497, 'position': [-2.73072044750714, 0.19860028939433994, 0.72]}
+block {'id': 1796005915852395500, 'ok': True, 'folga_min_m': 0.23543712218741497, 'position': [-2.737237065715124, 0.2378690473426963, 0.7300002382410862]}
+Bloqueio detectado no laser 0.63 1.52
+Travessia do corredor, antes/depois (0.023421015616603924, 0.0717240372800223) (0.023421015616603924, -1.7282759895420678)
+drop {'id': 1796005958066655800, 'ok': True, 'folga_min_m': 0.23543712218741497, 'position': [7.2692795524928595, 0.9186002893943399, 0.24]}
+Entrega concluida kit de montagem Montagem

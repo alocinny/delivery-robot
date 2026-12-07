@@ -1,0 +1,103 @@
+Sinais False False 0 None
+lidar_front: 
+  parent: 'chassis'
+  broadcaster: 'default_authority'
+  rate: 10000.000
+  most_recent_transform: 0.000000
+  oldest_transform: 0.000000
+  buffer_length: 0.000
+
+Sinais False False 0 None
+lidar_front: 
+  parent: 'chassis'
+  broadcaster: 'default_authority'
+  rate: 10000.000
+  most_recent_transform: 0.000000
+  oldest_transform: 0.000000
+  buffer_length: 0.000
+
+Sinais False True 2083333333 None
+lidar_front: 
+  parent: 'chassis'
+  broadcaster: 'default_authority'
+  rate: 10000.000
+  most_recent_transform: 0.000000
+  oldest_transform: 0.000000
+  buffer_length: 0.000
+chassis: 
+  parent: 'odom'
+  broadcaster: 'default_authority'
+  rate: 60.504
+  most_recent_transform: 2.066667
+  oldest_transform: 0.083333
+  buffer_length: 1.983
+odom: 
+  parent: 'map'
+  broadcaster: 'default_authority'
+  rate: 10.556
+  most_recent_transform: 2.200000
+  oldest_transform: 0.400000
+  buffer_length: 1.800
+
+Levantamento iniciado. Use automatico, explorar, girar, ir clique|x y, instalar ID, listar, cadastrar ID aqui|clique NOME, finalizar ou sair.
+install {'id': 1796050495322709600, 'ok': True, 'folga_min_m': None}
+ArUco detectado: 13
+Area cadastrada: Expedicao
+install {'id': 1796050527337812400, 'ok': True, 'folga_min_m': None}
+ArUco detectado: 39
+Area cadastrada: Oficina
+Mapa salvo. Use entregar ORIGEM > DESTINO. Areas: ['Expedicao', 'Oficina']
+Pose de controle 0.01 5.84 -1.03
+lidar_front: 
+  parent: 'chassis'
+  broadcaster: 'default_authority'
+  rate: 10000.000
+  most_recent_transform: 0.000000
+  oldest_transform: 0.000000
+  buffer_length: 0.000
+chassis: 
+  parent: 'odom'
+  broadcaster: 'default_authority'
+  rate: 60.100
+  most_recent_transform: 38.183334
+  oldest_transform: 28.183332
+  buffer_length: 10.000
+odom: 
+  parent: 'map'
+  broadcaster: 'default_authority'
+  rate: 10.200
+  most_recent_transform: 38.300000
+  oldest_transform: 28.300000
+  buffer_length: 10.000
+
+Robo parado em Expedicao . Carregue o robo e digite carregado.
+block {'id': 1796050564534044300, 'ok': True, 'folga_min_m': None}
+Pose de controle 0.05 0.37 0.98
+lidar_front: 
+  parent: 'chassis'
+  broadcaster: 'default_authority'
+  rate: 10000.000
+  most_recent_transform: 0.000000
+  oldest_transform: 0.000000
+  buffer_length: 0.000
+chassis: 
+  parent: 'odom'
+  broadcaster: 'default_authority'
+  rate: 60.100
+  most_recent_transform: 53.849998
+  oldest_transform: 43.833332
+  buffer_length: 10.017
+odom: 
+  parent: 'map'
+  broadcaster: 'default_authority'
+  rate: 10.400
+  most_recent_transform: 54.000000
+  oldest_transform: 44.000000
+  buffer_length: 10.000
+
+Bloqueio detectado no laser 1.43 2.74
+Travessia do corredor, antes/depois (0.06526660752478008, 3.1352555087946037) (2.415266642542509, 3.1352555087946037)
+Bloqueio observado: True desvio registrado: True
+Robo parado em Oficina . Retire a carga e digite recebido.
+Entrega confirmada: Expedicao -> Oficina
+reset_block {'id': 1796050611564362700, 'ok': True, 'folga_min_m': None}
