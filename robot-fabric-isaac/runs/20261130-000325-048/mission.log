@@ -1,0 +1,10 @@
+Aguardando SLAM, relogio e TF
+Sinais True False 0 None
+Sinais True False 0 None
+Sinais True True 3616666666 Lookup would require extrapolation at time 3.600000, but only time 48.900000 is in the buffer, when looking up transform from frame [lidar_front] to frame [map]
+Sinais True True 8316666666 Lookup would require extrapolation at time 8.300000, but only time 48.900000 is in the buffer, when looking up transform from frame [lidar_front] to frame [map]
+Sinais True True 13000000000 Lookup would require extrapolation at time 12.900000, but only time 48.900000 is in the buffer, when looking up transform from frame [lidar_front] to frame [map]
+Sinais True True 18133333333 Lookup would require extrapolation at time 18.100000, but only time 48.900000 is in the buffer, when looking up transform from frame [lidar_front] to frame [map]
+Sinais True True 23350000000 Lookup would require extrapolation at time 23.300000, but only time 48.900000 is in the buffer, when looking up transform from frame [lidar_front] to frame [map]
+Sinais True True 28566666666 Lookup would require extrapolation at time 28.500000, but only time 48.900000 is in the buffer, when looking up transform from frame [lidar_front] to frame [map]
+Sinais True True 33799999999 Lookup would require extrapolation at time 33.700000, but only time 48.900000 is in the buffer, when looking up transform from frame [lidar_front] to frame [map]

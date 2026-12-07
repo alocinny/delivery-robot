@@ -1,0 +1,32 @@
+2026-11-30T14:47:52.563516Z  WARN ThreadId(01) zenoh_config: `routing.router.peers_failover_brokering` is deprecated and has no effect; please remove it from your configuration
+2026-11-30T14:47:52.563636Z  WARN ThreadId(01) zenoh_config: routing.peer.mode` and `routing.peer.linkstate` are deprecated and have no effect; please remove them from your configuration
+[INFO] [1796050073.437095200] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1796050073.437242900] [rviz2]: OpenGl version: 4.6 (GLSL 4.6)
+[INFO] [1796050073.463510200] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1796050104.460837500] [rviz2]: Trying to create a map of size 398 x 608 using 1 swatches
+[INFO] [1796050104.549305900] [rviz]: Message Filter dropping message: frame 'lidar_front' at time 1.500 for reason 'discarding message because the queue is full'
+[INFO] [1796050108.864838800] [rviz]: Message Filter dropping message: frame 'lidar_front' at time 4.000 for reason 'discarding message because the queue is full'
+[INFO] [1796050113.144859900] [rviz]: Message Filter dropping message: frame 'lidar_front' at time 6.600 for reason 'discarding message because the queue is full'
+[INFO] [1796050117.411693100] [rviz]: Message Filter dropping message: frame 'lidar_front' at time 9.100 for reason 'discarding message because the queue is full'
+[INFO] [1796050121.720632700] [rviz]: Message Filter dropping message: frame 'lidar_front' at time 11.700 for reason 'discarding message because the queue is full'
+[INFO] [1796050125.940696000] [rviz]: Message Filter dropping message: frame 'lidar_front' at time 14.200 for reason 'discarding message because the queue is full'
+[INFO] [1796050130.082307600] [rviz]: Message Filter dropping message: frame 'lidar_front' at time 16.700 for reason 'discarding message because the queue is full'
+[INFO] [1796050134.255918600] [rviz]: Message Filter dropping message: frame 'lidar_front' at time 19.200 for reason 'discarding message because the queue is full'
+[INFO] [1796050138.428570500] [rviz]: Message Filter dropping message: frame 'lidar_front' at time 21.700 for reason 'discarding message because the queue is full'
+[INFO] [1796050142.601840700] [rviz]: Message Filter dropping message: frame 'lidar_front' at time 24.200 for reason 'discarding message because the queue is full'
+[INFO] [1796050146.914089900] [rviz]: Message Filter dropping message: frame 'lidar_front' at time 26.700 for reason 'discarding message because the queue is full'
+[INFO] [1796050151.318106700] [rviz]: Message Filter dropping message: frame 'lidar_front' at time 29.300 for reason 'discarding message because the queue is full'
+[INFO] [1796050155.642924500] [rviz]: Message Filter dropping message: frame 'lidar_front' at time 31.800 for reason 'discarding message because the queue is full'
+[INFO] [1796050159.920153900] [rviz]: Message Filter dropping message: frame 'lidar_front' at time 34.400 for reason 'discarding message because the queue is full'
+[INFO] [1796050164.035397800] [rviz]: Message Filter dropping message: frame 'lidar_front' at time 36.900 for reason 'discarding message because the queue is full'
+[INFO] [1796050168.352113500] [rviz]: Message Filter dropping message: frame 'lidar_front' at time 39.500 for reason 'discarding message because the queue is full'
+[INFO] [1796050172.712492700] [rviz]: Message Filter dropping message: frame 'lidar_front' at time 42.100 for reason 'discarding message because the queue is full'
+[INFO] [1796050176.837321600] [rviz]: Message Filter dropping message: frame 'lidar_front' at time 44.600 for reason 'discarding message because the queue is full'
+[INFO] [1796050181.050093800] [rviz]: Message Filter dropping message: frame 'lidar_front' at time 47.100 for reason 'discarding message because the queue is full'
+[INFO] [1796050185.269040400] [rviz]: Message Filter dropping message: frame 'lidar_front' at time 49.600 for reason 'discarding message because the queue is full'
+[INFO] [1796050189.628597400] [rviz]: Message Filter dropping message: frame 'lidar_front' at time 52.100 for reason 'discarding message because the queue is full'
+[INFO] [1796050194.098998600] [rviz]: Message Filter dropping message: frame 'lidar_front' at time 54.600 for reason 'discarding message because the queue is full'
+[INFO] [1796050198.454673000] [rviz]: Message Filter dropping message: frame 'lidar_front' at time 57.100 for reason 'discarding message because the queue is full'
+[INFO] [1796050202.952531400] [rviz]: Message Filter dropping message: frame 'lidar_front' at time 59.600 for reason 'discarding message because the queue is full'
+[INFO] [1796050207.266652600] [rviz]: Message Filter dropping message: frame 'lidar_front' at time 62.100 for reason 'discarding message because the queue is full'
+[INFO] [1796050211.562525000] [rviz]: Message Filter dropping message: frame 'lidar_front' at time 64.600 for reason 'discarding message because the queue is full'

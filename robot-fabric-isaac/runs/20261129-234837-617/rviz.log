@@ -1,0 +1,13 @@
+2026-11-30T02:48:41.807957Z  WARN ThreadId(01) zenoh_config: `routing.router.peers_failover_brokering` is deprecated and has no effect; please remove it from your configuration
+2026-11-30T02:48:41.808068Z  WARN ThreadId(01) zenoh_config: routing.peer.mode` and `routing.peer.linkstate` are deprecated and have no effect; please remove them from your configuration
+2026-11-30T02:48:42.317567Z  WARN ThreadId(01) zenoh::net::runtime::orchestrator: Scouting delay elapsed before start conditions are met.
+[WARN] [1796006922.317663100] [rmw_zenoh_cpp]: Unable to connect to a Zenoh router. Have you started a router with `ros2 run rmw_zenoh_cpp rmw_zenohd`?
+[WARN] [1796006922.317696000] [rmw_zenoh_cpp]: Unable to connect to a Zenoh router after 1 attempt(s). Please ensure that a Zenoh router is running and can be reached. You may increase the number of attempts to check for a router by setting the ZENOH_ROUTER_CHECK_ATTEMPTS environment variable. Proceeding with initialization but other peers will not discover or receive data from peers in this session until a router is started.
+[INFO] [1796006923.234896000] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1796006923.235022100] [rviz2]: OpenGl version: 4.6 (GLSL 4.6)
+[INFO] [1796006923.261161300] [rviz2]: Stereo is NOT SUPPORTED
+[ERROR] [1796006999.097343400] [rviz2]: Lookup would require extrapolation into the future.  Requested time 0.499969 but the latest data is at time 0.433333, when looking up transform from frame [lidar_front] to frame [map]
+[INFO] [1796007003.553277000] [rviz2]: Trying to create a map of size 303 x 174 using 1 swatches
+[INFO] [1796007013.586524900] [rviz2]: Trying to create a map of size 304 x 192 using 1 swatches
+[INFO] [1796007018.600477200] [rviz2]: Trying to create a map of size 304 x 198 using 1 swatches
+[INFO] [1796007033.585014900] [rviz2]: Trying to create a map of size 305 x 200 using 1 swatches

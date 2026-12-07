@@ -1,0 +1,18 @@
+C:\IsaacSim-ros_workspaces\jazzy_ws\.pixi\envs\default\Lib\site-packages\launch\logging\__init__.py:149: UserWarning: Cannot create a symlink to latest log directory: [WinError 1314] O cliente não tem o privilégio necessário: 'C:\\Users\\Robo Industrial\\Documents\\robot-fabric-isaac\\runs\\20261130-110358-069\\ros\\2026-11-30-11-04-03-292717-PC_AeroG_IA-9432' -> 'C:\\Users\\Robo Industrial\\Documents\\robot-fabric-isaac\\runs\\20261130-110358-069\\ros\\latest'
+
+  warnings.warn(
+[INFO] [launch]: All log files can be found below C:\Users\Robo Industrial\Documents\robot-fabric-isaac\runs\20261130-110358-069\ros\2026-11-30-11-04-03-292717-PC_AeroG_IA-9432
+[INFO] [launch]: Default logging verbosity is set to INFO
+2026-11-30T14:04:03.456404Z  WARN ThreadId(01) zenoh_config: `routing.router.peers_failover_brokering` is deprecated and has no effect; please remove it from your configuration
+2026-11-30T14:04:03.456680Z  WARN ThreadId(01) zenoh_config: routing.peer.mode` and `routing.peer.linkstate` are deprecated and have no effect; please remove them from your configuration
+[INFO] [static_transform_publisher.EXE-1]: process started with pid [39196]
+[INFO] [async_slam_toolbox_node.EXE-2]: process started with pid [71240]
+[static_transform_publisher.EXE-1] [INFO] [1796047444.054801700] [chassis_lidar_front]: Spinning until stopped - publishing transform
+[static_transform_publisher.EXE-1] translation: ('0.283198', '0.018104', '0.180890')
+[static_transform_publisher.EXE-1] rotation: ('0.000000', '0.000000', '0.000000', '1.000000')
+[static_transform_publisher.EXE-1] from 'chassis' to 'lidar_front'
+[async_slam_toolbox_node.EXE-2] [INFO] [1796047444.465530600] [slam_toolbox]: Configuring
+[async_slam_toolbox_node.EXE-2] [INFO] [1796047444.539726200] [slam_toolbox]: Using solver plugin solver_plugins::CeresSolver
+[async_slam_toolbox_node.EXE-2] [INFO] [1796047444.539883000] [slam_toolbox]: CeresSolver: Using SCHUR_JACOBI preconditioner.
+[INFO] [launch.user]: [LifecycleLaunch] Slamtoolbox node is activating.
+[async_slam_toolbox_node.EXE-2] [INFO] [1796047444.551340500] [slam_toolbox]: Activating

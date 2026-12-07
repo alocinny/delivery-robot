@@ -1,0 +1,9 @@
+1796007218.5685153 [INFO] [launch]: All log files can be found below C:\Users\Robo Industrial\Documents\robot-fabric-isaac\runs\20261129-235333-846\ros\2026-11-29-23-53-38-527488-PC_AeroG_IA-75856
+1796007218.5690167 [INFO] [launch]: Default logging verbosity is set to INFO
+1796007219.1880558 [INFO] [static_transform_publisher.EXE-1]: process started with pid [76496]
+1796007219.1880558 [INFO] [async_slam_toolbox_node.EXE-2]: process started with pid [76392]
+1796007219.5667372 [static_transform_publisher.EXE-1] [INFO] [1796007219.566678900] [chassis_lidar_front]: Spinning until stopped - publishing transform
+1796007219.5672369 [static_transform_publisher.EXE-1] translation: ('0.283198', '0.018104', '0.180890')
+1796007219.5672369 [static_transform_publisher.EXE-1] rotation: ('0.000000', '0.000000', '0.000000', '1.000000')
+1796007219.5672369 [static_transform_publisher.EXE-1] from 'chassis' to 'lidar_front'
+1796007219.7733886 [INFO] [launch.user]: [LifecycleLaunch] Slamtoolbox node is activating.

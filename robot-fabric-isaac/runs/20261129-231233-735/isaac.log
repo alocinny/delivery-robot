@@ -1,0 +1,411 @@
+2026-11-30T02:12:38Z [Info] [carb] Logging to file: c:/users/robo industrial/downloads/isaac-sim/kit/logs/Kit/Isaac-Sim Python/6.0/kit_20261129_231238.log
+[0.173s] [ext: omni.assets.plugins-0.0.0] startup
+[0.176s] [ext: omni.blobkey-1.1.2] startup
+[0.177s] [ext: omni.kit.async_engine-0.0.3] startup
+[0.819s] [ext: omni.client.lib-1.1.1] startup
+[0.836s] [ext: omni.client-1.3.0] startup
+[0.845s] [ext: omni.protobuf.lib-1.0.0] startup
+[0.846s] [ext: omni.grpc.lib-1.0.0] startup
+[0.847s] [ext: omni.metrics.core-0.0.3] startup
+[0.848s] [ext: omni.datastore-0.0.0] startup
+[0.851s] [ext: omni.gpu_foundation.shadercache.vulkan-1.0.0] startup
+[0.858s] [ext: omni.hsscclient-1.1.4] startup
+[0.860s] [ext: omni.stats-1.0.1] startup
+[0.863s] [ext: omni.ujitso.default-1.0.0] startup
+[0.878s] [ext: omni.gpu_foundation-0.0.0] startup
+[0.907s] [ext: carb.windowing.plugins-1.0.1] startup
+[0.973s] [ext: omni.kit.renderer.init-1.0.1] startup
+[0.975s] [ext: omni.kit.pipapi-0.0.0] startup
+[0.977s] [ext: omni.kit.pip_archive-0.0.0] startup
+[0.977s] [ext: isaacsim.pip.newton-0.6.0] startup
+[1.021s] [ext: omni.pip.compute-1.9.0] startup
+[1.022s] [ext: omni.isaac.core_archive-5.3.0] startup
+[1.023s] [ext: omni.kit.telemetry-0.5.2] startup
+[1.045s] [ext: omni.kit.loop-isaac-1.6.0] startup
+[1.049s] [ext: omni.kit.test-2.0.7] startup
+[1.181s] [ext: omni.materialx.libs-1.0.9] startup
+[1.196s] [ext: omni.gpucompute.plugins-0.0.0] startup
+[1.198s] [ext: omni.usd.config-1.0.7] startup
+[1.217s] [ext: omni.usd.libs-1.0.3] startup
+[1.293s] [ext: omni.iray.libs-0.0.1] startup
+[1.363s] [ext: omni.mdl-57.0.3] startup
+[1.446s] [ext: omni.mdl.neuraylib-0.2.20] startup
+[1.451s] [ext: omni.kit.usd.mdl-1.1.9] startup
+[1.569s] [ext: omni.appwindow-1.2.2] startup
+[1.583s] [ext: omni.kit.renderer.core-1.2.2] startup
+[1.589s] [ext: omni.kit.renderer.capture-2.0.1] startup
+[1.594s] [ext: omni.kit.renderer.imgui-2.0.6] startup
+2026-11-30T02:12:39Z [1,486ms] [Warning] [omni.rtx] Skipping unsupported non-NVIDIA GPU: Intel(R) UHD Graphics 770
+[1.605s] [ext: omni.ui-3.1.3] startup
+2026-11-30T02:12:39Z [1,487ms] [Warning] [omni.rtx] Skipping unsupported non-NVIDIA GPU: Intel(R) UHD Graphics 770
+[1.618s] [ext: omni.kit.mainwindow-1.0.3] startup
+[1.620s] [ext: carb.audio-0.1.0] startup
+[1.645s] [ext: omni.uiaudio-1.0.0] startup
+[1.648s] [ext: omni.kit.uiapp-0.0.0] startup
+[1.648s] [ext: omni.usd.schema.metrics.assembler-110.1.0] startup
+[1.658s] [ext: omni.usd.schema.audio-0.0.1] startup
+[1.664s] [ext: omni.usd_resolver-1.0.0] startup
+[1.671s] [ext: omni.usd.core-1.8.3] startup
+[1.676s] [ext: omni.metropolis.schema-0.0.3] startup
+[1.678s] [ext: isaacsim.anim.robot.schema-0.1.1] startup
+[1.679s] [ext: omni.usd.schema.anim-0.0.1] startup
+[1.705s] [ext: omni.usd.schema.geospatial-0.0.1] startup
+[1.710s] [ext: omni.usd.schema.omnigraph-1.0.1] startup
+[1.719s] [ext: omni.usd.schema.semantics-0.0.0] startup
+[1.724s] [ext: omni.activity.core-1.0.3] startup
+[1.727s] [ext: omni.cubric-0.1.0] startup
+[1.729s] [ext: omni.graph.exec-0.9.6] startup
+[1.730s] [ext: omni.hydra.scene_delegate-0.3.5] startup
+[1.733s] [ext: usdrt.scenegraph-7.6.3] startup
+[1.776s] [ext: omni.hydra.usdrt_delegate-7.5.2] startup
+[1.786s] [ext: omni.inspect-1.0.2] startup
+[1.790s] [ext: omni.kit.actions.core-1.0.0] startup
+[1.795s] [ext: omni.kit.audiodeviceenum-1.0.2] startup
+[1.798s] [ext: omni.kit.commands-1.5.0] startup
+[1.806s] [ext: omni.kit.exec.core-0.13.5] startup
+[1.810s] [ext: omni.kit.usd_undo-0.1.8] startup
+[1.811s] [ext: omni.kit.window.popup_dialog-2.0.25] startup
+[1.818s] [ext: omni.kit.widget.nucleus_connector-2.3.1] startup
+[1.824s] [ext: omni.timeline-1.1.0] startup
+[1.828s] [ext: omni.usd-1.15.2] startup
+
+|---------------------------------------------------------------------------------------------|
+| Driver Version: 591.86        | Graphics API: Vulkan
+|=============================================================================================|
+| GPU | Name                             | Active | LDA | GPU Memory | Vendor-ID | LUID       |
+|     |                                  |        |     |            | Device-ID | UUID       |
+|     |                                  |        |     |            | Bus-ID    |            |
+|---------------------------------------------------------------------------------------------|
+| 0   | NVIDIA GeForce RTX 5070          | Yes: 0 |     | 12158   MB | 10de      | 381e0100.. |
+|     |                                  |        |     |            | 2f04      | 366b44bc.. |
+|     |                                  |        |     |            | 1         |            |
+|---------------------------------------------------------------------------------------------|
+| 1   | Intel(R) UHD Graphics 770        |        |     | 32651   MB | 8086      | a6310100.. |
+|     |                                  |        |     |            | 4680      | 86808046.. |
+|     |                                  |        |     |            | N/A       |            |
+|=============================================================================================|
+| OS: Windows 11 Pro, Version: 10.0 (25H2), Build: 26200, Kernel: 10.0.26100.9168
+| Processor: 12th Gen Intel(R) Core(TM) i7-12700K
+| Cores: 12 | Logical Cores: 20
+|---------------------------------------------------------------------------------------------|
+| Total Memory (MB): 65302 | Free Memory: 41229
+| Total Page/Swap (MB): 69398 | Free Page/Swap: 31473
+|---------------------------------------------------------------------------------------------|
+[1.883s] [ext: omni.graph.core-3.1.2] startup
+[1.888s] [ext: omni.kit.notification_manager-1.0.11] startup
+[1.891s] [ext: isaacsim.core.deprecation_manager-0.4.2] startup
+[1.892s] [ext: isaacsim.replicator.agent.schema-0.1.1] startup
+[1.894s] [ext: isaacsim.robot.schema-6.3.6] startup
+[1.904s] [ext: isaacsim.robot_motion.schema-0.2.0] startup
+[1.905s] [ext: omni.anim.behavior.schema-110.1.0] startup
+[1.912s] [ext: omni.anim.graph.schema-110.1.1] startup
+[1.920s] [ext: omni.anim.navigation.schema-110.1.0] startup
+[1.925s] [ext: omni.behavior.tree.schema-110.1.0] startup
+[1.926s] [ext: omni.isaac.ml_archive-3.3.0] startup
+[1.927s] [ext: omni.kit.asset_converter-5.1.4] startup
+[1.937s] [ext: omni.pip.cloud-1.5.3] startup
+[1.940s] [ext: omni.usd.schema.flow-110.0.0] startup
+[1.941s] [ext: omni.usd.schema.mujoco-1.1.0] startup
+[1.942s] [ext: omni.usd.schema.newton-1.2.0] startup
+[1.943s] [ext: omni.usd.schema.omni_lens_distortion-1.0.0] startup
+[1.945s] [ext: omni.usd.schema.omni_projectors-1.0.0] startup
+[1.946s] [ext: omni.usd.schema.omni_sensors-0.0.0] startup
+[1.955s] [ext: omni.usd.schema.omniscripting-1.0.1] startup
+[1.962s] [ext: omni.usd.schema.physical_lighting-0.1.0] startup
+[1.968s] [ext: omni.usd.schema.physx-110.1.11] startup
+[1.997s] [ext: omni.usd.schema.render_settings.rtx-1.0.2] startup
+[2.005s] [ext: omni.usd.schema.usd_particle_field-1.0.0] startup
+[2.006s] [ext: isaacsim.core.version-2.1.0] startup
+[2.007s] [ext: omni.kit.menu.core-1.2.0] startup
+[2.009s] [ext: omni.kit.menu.utils-2.2.3] startup
+[2.019s] [ext: isaacsim.app.about-2.3.0] startup
+[2.026s] [ext: isaacsim.asset.transformer-1.2.3] startup
+[2.030s] [ext: omni.scene.optimizer.core-110.1.0] startup
+[2.078s] [ext: isaacsim.asset.importer.utils-1.8.0] startup
+[2.083s] [ext: omni.convexdecomposition-110.1.11] startup
+[2.087s] [ext: omni.physics-110.1.11] startup
+[2.093s] [ext: omni.physx.gpu-110.1.11] startup
+[2.094s] [ext: omni.physx.foundation-110.1.11] startup
+[2.109s] [ext: omni.usdphysics-110.1.11] startup
+[2.112s] [ext: omni.physx.cooking-110.1.11] startup
+[2.115s] [ext: omni.physx-110.1.11] startup
+[2.130s] [ext: omni.physics.physx-110.1.11] startup
+[2.132s] [ext: isaacsim.asset.exporter.urdf-2.0.3] startup
+[2.144s] [ext: omni.kit.clipboard-1.1.1] startup
+[2.146s] [ext: omni.kit.usd.layers-2.6.1] startup
+[2.156s] [ext: omni.kit.widget.context_menu-1.4.0] startup
+[2.158s] [ext: omni.kit.context_menu-1.9.0] startup
+[2.161s] [ext: omni.kit.helper.file_utils-0.1.10] startup
+[2.163s] [ext: omni.kit.widget.nucleus_info-2.0.2] startup
+[2.165s] [ext: omni.kit.search_core-1.0.8] startup
+[2.166s] [ext: omni.kit.widget.path_field-2.0.13] startup
+[2.168s] [ext: omni.kit.widget.browser_bar-2.0.10] startup
+[2.169s] [ext: omni.kit.widget.filebrowser-2.13.4] startup
+[2.182s] [ext: omni.kit.widget.options_menu-1.1.6] startup
+[2.187s] [ext: omni.kit.widget.options_button-1.0.3] startup
+[2.188s] [ext: omni.kit.widget.search_delegate-1.0.9] startup
+[2.190s] [ext: omni.ui.scene-2.0.1] startup
+[2.197s] [ext: omni.kit.window.filepicker-2.15.5] startup
+[2.223s] [ext: omni.kit.window.file_importer-1.1.21] startup
+[2.228s] [ext: omni.kit.material.library-3.1.2] startup
+[2.236s] [ext: isaacsim.asset.transformer.rules-1.7.8] startup
+[2.254s] [ext: omni.usdex.libs-2.2.2] startup
+[2.263s] [ext: isaacsim.asset.importer.mjcf-3.10.0] startup
+[2.267s] [ext: isaacsim.asset.importer.urdf-3.11.0] startup
+[2.273s] [ext: omni.kit.primitive.mesh-1.1.0] startup
+[2.279s] [ext: omni.kit.stage_template.core-1.1.22] startup
+[2.280s] [ext: omni.kit.stage_templates-2.0.2] startup
+[2.283s] [ext: omni.usd.metrics.assembler-110.1.2] startup
+[2.288s] [ext: omni.warp.core-1.13.0] startup
+[2.493s] [ext: isaacsim.core.experimental.utils-0.17.1] startup
+[2.497s] [ext: omni.physics.stageupdate-110.1.11] startup
+[2.502s] [ext: omni.physics.tensors-110.1.11] startup
+[2.510s] [ext: omni.physx.tensors-110.1.11] startup
+[2.513s] [ext: isaacsim.core.simulation_manager-1.15.4] startup
+2026-11-30T02:12:40Z [2,413ms] [Warning] [isaacsim.core.simulation_manager.plugin] USD stage is not available; stage-opened subscription is deferred
+2026-11-30T02:12:40Z [2,413ms] [Warning] [isaacsim.core.simulation_manager.plugin] USD stage is not available; stage-opened subscription is deferred
+[2.532s] [ext: isaacsim.storage.native-1.9.2] startup
+[2.535s] [ext: omni.usd.metrics.assembler.physics-110.1.11] startup
+[2.538s] [ext: isaacsim.core.utils-4.1.6] startup
+[2.542s] [ext: isaacsim.core.prims-0.11.6] startup
+[4.205s] [ext: isaacsim.core.api-5.2.12] startup
+[4.226s] [ext: isaacsim.core.cloner-1.7.2] startup
+[4.229s] [ext: isaacsim.test.docstring-1.3.1] startup
+[4.235s] [ext: isaacsim.core.experimental.prims-1.8.8] startup
+[4.266s] [ext: isaacsim.core.experimental.primdata-0.3.2] startup
+[4.269s] [ext: omni.graph.tools-1.81.0] startup
+[4.311s] [ext: omni.graph-1.142.5] startup
+[4.365s] [ext: isaacsim.core.experimental.actuators-0.1.0] startup
+[6.718s] [ext: isaacsim.core.experimental.materials-0.7.0] startup
+[6.726s] [ext: isaacsim.core.experimental.objects-0.8.0] startup
+[6.807s] [ext: omni.hydra.engine.stats-1.0.5] startup
+[6.810s] [ext: omni.hydra.rtx.shadercache.vulkan-1.0.0] startup
+[6.813s] [ext: omni.index.libs-387500.3473.0] startup
+[6.813s] [ext: omni.index-1.0.1] startup
+[6.814s] [ext: omni.ujitso.client-0.0.0] startup
+[6.815s] [ext: omni.usd.schema.playback-1.0.0] startup
+[6.822s] [ext: omni.volume-0.5.2] startup
+[6.828s] [ext: omni.hydra.rtx-1.0.3] startup
+[6.876s] [ext: omni.kit.hydra_texture-1.6.0] startup
+[6.880s] [ext: omni.kit.raycast.query-1.2.0] startup
+[6.885s] [ext: omni.kit.viewport.legacy_gizmos-1.0.24] startup
+[6.887s] [ext: omni.kit.viewport.registry-104.0.6] startup
+[6.888s] [ext: omni.kit.viewport.scene_camera_model-1.0.7] startup
+[6.891s] [ext: omni.kit.widget.viewport-109.2.0] startup
+[6.899s] [ext: omni.kit.window.drop_support-1.0.8] startup
+[6.901s] [ext: omni.kit.viewport.window-109.0.2] startup
+[7.187s] [ext: omni.kit.viewport.utility-2.0.1] startup
+[7.189s] [ext: isaacsim.core.rendering_manager-0.4.2] startup
+[7.213s] [ext: omni.graph.action_core-1.1.9] startup
+[7.218s] [ext: omni.graph.action_nodes_core-2.10.2] startup
+[7.222s] [ext: omni.graph.action_nodes-2.10.3] startup
+[7.267s] [ext: omni.graph.action-2.10.2] startup
+[7.269s] [ext: omni.graph.image.core-0.6.1] startup
+[7.271s] [ext: omni.graph.image.nodes-1.3.1] startup
+[7.273s] [ext: omni.graph.nodes_core-2.10.3] startup
+[7.281s] [ext: omni.graph.nodes-2.11.1] startup
+[7.290s] [ext: omni.kit.hotkeys.core-1.3.12] startup
+[7.291s] [ext: omni.kit.property.adapter.core-1.1.1] startup
+[7.296s] [ext: omni.kit.property.adapter.usd-1.0.5] startup
+[7.299s] [ext: omni.kit.widget.filter-1.1.5] startup
+[7.300s] [ext: omni.kit.widget.highlight_label-1.0.3] startup
+[7.302s] [ext: omni.kit.widget.searchfield-1.1.8] startup
+[7.305s] [ext: omni.kit.window.file_exporter-1.0.36] startup
+[7.307s] [ext: omni.kit.widget.stage-4.3.0] startup
+[7.322s] [ext: omni.kit.window.content_browser_registry-0.0.6] startup
+[7.324s] [ext: omni.kit.window.file-2.0.10] startup
+[7.330s] [ext: omni.kit.window.content_browser-3.1.8] startup
+[7.345s] [ext: omni.kit.window.property-1.15.1] startup
+[7.370s] [ext: omni.kit.property.usd-4.8.1] startup
+[7.386s] [ext: omni.graph.scriptnode-2.10.2] startup
+[7.409s] [ext: omni.kit.widget.searchable_combobox-1.0.7] startup
+[7.411s] [ext: omni.kit.widget.settings-2.0.0] startup
+[7.414s] [ext: omni.kit.window.preferences-1.8.3] startup
+[7.425s] [ext: omni.kit.viewport.menubar.core-107.2.2] startup
+[7.448s] [ext: omni.syntheticdata-0.6.15] startup
+[7.496s] [ext: omni.replicator.nv-1.1.1] startup
+[7.506s] [ext: omni.videoencoding-0.2.1] startup
+[7.510s] [ext: omni.replicator.core-1.13.25] startup
+2026-11-30T02:12:45Z [7,404ms] [Warning] [pxr.Semantics] pxr.Semantics is deprecated - please use Semantics instead
+2026-11-30T02:12:45Z [7,528ms] [Warning] [omni.replicator.core.scripts.extension] No material configuration file, adding configuration to material settings directly.
+[7.910s] [ext: isaacsim.core.nodes-5.10.4] startup
+[7.982s] [ext: isaacsim.core.throttling-2.3.3] startup
+[7.984s] [ext: omni.kit.manipulator.viewport-107.0.1] startup
+[7.986s] [ext: omni.graph.visualization.nodes-2.1.4] startup
+[8.020s] [ext: omni.kit.window.extensions-1.5.7] startup
+[8.030s] [ext: isaacsim.gui.components-1.8.4] startup
+[8.037s] [ext: isaacsim.robot.surface_gripper-3.6.1] startup
+[8.067s] [ext: isaacsim.robot.manipulators-3.4.4] startup
+[8.095s] [ext: isaacsim.robot_motion.lula-4.1.2] startup
+[8.103s] [ext: isaacsim.robot_motion.motion_generation-8.2.8] startup
+[8.116s] [ext: isaacsim.cortex.framework-1.0.17] startup
+[8.118s] [ext: isaacsim.cortex.behaviors-2.0.16] startup
+[8.121s] [ext: isaacsim.examples.base-1.3.1] startup
+[8.125s] [ext: omni.kit.widget.zoombar-1.0.7] startup
+[8.128s] [ext: omni.kit.browser.core-2.3.18] startup
+[8.136s] [ext: omni.kit.browser.folder.core-2.0.2] startup
+[8.145s] [ext: omni.kit.widget.stage_icons-1.0.8] startup
+[8.148s] [ext: omni.kit.window.stage-2.6.1] startup
+[8.153s] [ext: omni.kit.menu.stage-1.2.7] startup
+[8.156s] [ext: omni.kit.usd.collect-3.0.5] startup
+[8.160s] [ext: omni.kit.widget.prompt-1.0.7] startup
+[8.161s] [ext: omni.kit.tool.collect-2.2.19] startup
+[8.165s] [ext: isaacsim.examples.browser-0.3.1] startup
+[8.170s] [ext: omni.kit.search.files-1.0.4] startup
+[8.172s] [ext: omni.kit.widget.calendar-1.0.9] startup
+[8.175s] [ext: omni.kit.widget.extended_searchfield-1.0.31] startup
+[8.189s] [ext: omni.simready.content.browser-0.3.7] startup
+[8.491s] [ext: isaacsim.gui.content_browser-0.4.2] startup
+[8.495s] [ext: omni.kit.selection-0.1.6] startup
+[8.497s] [ext: isaacsim.gui.menu-2.10.5] startup
+[8.511s] [ext: isaacsim.gui.property-1.6.2] startup
+[8.521s] [ext: omni.kit.viewport.actions-107.0.2] startup
+[8.527s] [ext: omni.kit.viewport.menubar.display-107.1.3] startup
+[8.530s] [ext: isaacsim.gui.sensors.icon-2.2.0] startup
+[8.536s] [ext: omni.behavior.scripting.core-110.1.0] startup
+[8.541s] [ext: isaacsim.replicator.behavior-1.5.3] startup
+[8.543s] [ext: isaacsim.replicator.experimental.domain_randomization-1.2.4] startup
+[8.583s] [ext: isaacsim.replicator.domain_randomization-1.2.1] startup
+[8.672s] [ext: isaacsim.replicator.writers-1.5.3] startup
+[8.727s] [ext: isaacsim.robot.experimental.wheeled_robots-0.2.9] startup
+[8.758s] [ext: isaacsim.robot.policy.examples-5.2.11] startup
+[8.793s] [ext: isaacsim.robot.wheeled_robots-5.2.3] startup
+[8.802s] [ext: isaacsim.robot.wheeled_robots.nodes-0.1.2] startup
+[8.848s] [ext: isaacsim.robot_motion.experimental.motion_generation-6.1.2] startup
+[8.865s] [ext: isaacsim.robot_motion.cumotion-1.3.0] startup
+[8.885s] [ext: omni.kit.numpy.common-0.1.3] startup
+[8.887s] [ext: isaacsim.sensors.camera-1.7.8] startup
+[8.927s] [ext: isaacsim.sensors.experimental.physics-3.0.1] startup
+[8.940s] [ext: omni.sensors.net-1.0.1] startup
+[8.953s] [ext: omni.sensors.nv.common-3.0.0] startup
+[8.980s] [ext: omni.sensors.nv.materials-2.0.0] startup
+[8.990s] [ext: omni.sensors.nv.acoustic-3.0.0] startup
+[8.999s] [ext: omni.sensors.nv.ids-2.0.1] startup
+[9.004s] [ext: omni.sensors.nv.lidar-3.0.0] startup
+[9.014s] [ext: omni.sensors.nv.radar-3.0.0] startup
+[9.022s] [ext: isaacsim.sensors.experimental.rtx-1.4.3] startup
+[9.295s] [ext: isaacsim.sensors.physics.nodes-1.5.2] startup
+[9.308s] [ext: isaacsim.util.debug_draw-3.2.2] startup
+[9.319s] [ext: isaacsim.sensors.physx-2.5.4] startup
+[9.332s] [ext: isaacsim.sensors.rtx-15.17.0] startup
+[9.351s] [ext: isaacsim.simulation_app-2.18.3] startup
+[9.352s] [ext: omni.anim.curve.core-1.6.0] startup
+[9.368s] [ext: omni.graph.ui_nodes-2.10.5] startup
+[9.431s] [ext: omni.hydra.scene_api-0.1.3] startup
+[9.435s] [ext: omni.kit.manipulator.camera-110.0.0] startup
+[9.441s] [ext: omni.kit.manipulator.selector-1.1.4] startup
+[9.444s] [ext: omni.kit.manipulator.transform-107.0.0] startup
+[9.451s] [ext: omni.kit.widget.toolbar-2.1.0] startup
+[9.463s] [ext: omni.kit.manipulator.tool.snap-1.5.14] startup
+[9.471s] [ext: omni.kit.viewport.manipulator.transform-107.0.4] startup
+[9.474s] [ext: omni.kit.manipulator.prim.core-108.0.2] startup
+[9.484s] [ext: omni.kit.manipulator.prim.usd-107.0.3] startup
+[9.486s] [ext: omni.kit.manipulator.prim-108.0.0] startup
+[9.486s] [ext: omni.kit.manipulator.selection-109.0.1] startup
+[9.488s] [ext: omni.kit.menu.create-2.0.2] startup
+[9.491s] [ext: omni.kit.property.audio-1.0.16] startup
+[9.497s] [ext: omni.kit.property.camera-1.0.14] startup
+[9.499s] [ext: omni.kit.property.geometry-2.1.2] startup
+[9.504s] [ext: omni.kit.property.light-1.0.14] startup
+2026-11-30T02:12:47Z [9,435ms] [Warning] [omni.usd] Encountered USD Warnings but USD Diagnostics are currently muted. To view USD Warnings, please set the '/persistent/app/usd/muteUsdDiagnostics' setting to false in Preferences page.
+[9.566s] [ext: omni.kit.property.material-1.14.2] startup
+[9.578s] [ext: omni.kit.property.render-1.2.2] startup
+[9.580s] [ext: omni.kit.property.transform-1.6.9] startup
+[9.586s] [ext: omni.kit.property.bundle-1.5.1] startup
+[9.589s] [ext: omni.kit.usdz_export-1.1.0] startup
+[9.593s] [ext: omni.kit.tool.asset_importer-5.2.0] startup
+[9.602s] [ext: omni.kit.ui.actions-1.0.5] startup
+[9.605s] [ext: omni.kit.viewport.menubar.camera-107.0.10] startup
+[9.613s] [ext: omni.kit.viewport.menubar.lighting-107.3.2] startup
+[9.618s] [ext: omni.kit.viewport.menubar.render-107.0.10] startup
+[9.622s] [ext: omni.kit.viewport.menubar.settings-110.0.1] startup
+[9.628s] [ext: omni.kit.window.console-1.1.8] startup
+[9.635s] [ext: omni.kit.window.status_bar-0.1.11] startup
+[9.638s] [ext: omni.kit.window.toolbar-3.0.3] startup
+[9.641s] [ext: omni.ocio-0.1.1] startup
+[9.643s] [ext: omni.physx.commands-110.1.11] startup
+[9.647s] [ext: omni.replicator.replicator_yaml-2.0.12] startup
+[9.678s] [ext: omni.rtx.window.settings-0.8.0] startup
+[9.686s] [ext: omni.rtx.settings.core-0.7.0] startup
+[9.692s] [ext: omni.usd.metrics.assembler.ui-110.1.1] startup
+[9.701s] [ext: semantics.schema.editor-2.0.2] startup
+[9.706s] [ext: semantics.schema.property-2.0.1] startup
+[9.709s] [ext: omni.kit.menu.common-2.0.2] startup
+[9.711s] [ext: isaacsim.exp.base-6.0.0] startup
+[9.711s] [ext: isaacsim.exp.base.python-6.0.0] startup
+[9.714s] Simulation App Starting
+2026-11-30T02:12:48Z [10,197ms] [Warning] [omni.rtx] Trying to initialize NGX without vkGetInstanceProcAddr and vkGetDeviceProcAddr pointer-to-functions.
+2026-11-30T02:12:48Z [10,199ms] [Error] [omni.rtx] Could not get NGX parameters block because NGX isn't enabled.
+2026-11-30T02:12:48Z [10,199ms] [Error] [omni.rtx] Failed to create NGX context.
+2026-11-30T02:12:48Z [10,199ms] [Warning] [carb.scenerenderer-rtx.plugin] Failed to create NGX context.
+[10.889s] Simulation App Startup Complete
+[10.900s] app ready
+[2m2026-11-30T02:12:49.666516Z[0m [33m WARN[0m ThreadId(01) [2mzenoh_config[0m[2m:[0m `routing.router.peers_failover_brokering` is deprecated and has no effect; please remove it from your configuration
+[2m2026-11-30T02:12:49.666555Z[0m [33m WARN[0m ThreadId(01) [2mzenoh_config[0m[2m:[0m routing.peer.mode` and `routing.peer.linkstate` are deprecated and have no effect; please remove them from your configuration
+[2m2026-11-30T02:12:49.950460Z[0m [33m WARN[0m ThreadId(01) [2mzenoh_config[0m[2m:[0m `routing.router.peers_failover_brokering` is deprecated and has no effect; please remove it from your configuration
+[2m2026-11-30T02:12:49.950482Z[0m [33m WARN[0m ThreadId(01) [2mzenoh_config[0m[2m:[0m routing.peer.mode` and `routing.peer.linkstate` are deprecated and have no effect; please remove them from your configuration
+[2m2026-11-30T02:12:50.097405Z[0m [31mERROR[0m net-1 ThreadId(06) [2mzenoh::api::admin[0m[2m:[0m Unable to publish link event: session closed
+[2m2026-11-30T02:12:50.169329Z[0m [33m WARN[0m ThreadId(01) [2mzenoh_config[0m[2m:[0m `routing.router.peers_failover_brokering` is deprecated and has no effect; please remove it from your configuration
+[2m2026-11-30T02:12:50.169348Z[0m [33m WARN[0m ThreadId(01) [2mzenoh_config[0m[2m:[0m routing.peer.mode` and `routing.peer.linkstate` are deprecated and have no effect; please remove them from your configuration
+[2m2026-11-30T02:12:50.407407Z[0m [31mERROR[0m net-2 ThreadId(11) [2mzenoh::api::admin[0m[2m:[0m Unable to publish link event: session closed
+[2m2026-11-30T02:12:50.431714Z[0m [31mERROR[0m net-3 ThreadId(12) [2mzenoh::api::admin[0m[2m:[0m Unable to publish link event: session closed
+[2m2026-11-30T02:12:50.449371Z[0m [31mERROR[0m net-1 ThreadId(06) [2mzenoh::api::admin[0m[2m:[0m Unable to publish link event: session closed
+Starting kit application with the following args:  ['C:\\Users\\Robo Industrial\\Downloads\\isaac-sim\\exts\\isaacsim.simulation_app\\isaacsim\\simulation_app\\simulation_app.py', 'C:\\Users\\Robo Industrial\\Downloads\\isaac-sim\\apps/isaacsim.exp.base.python.kit', '--/app/tokens/exe-path=C:\\Users\\Robo Industrial\\Downloads\\isaac-sim\\kit', '--/persistent/app/viewport/displayOptions=3094', '--/rtx/materialDb/syncLoads=True', '--/rtx/hydra/materialSyncLoads=True', '--/omni.kit.plugin/syncUsdLoads=True', '--/app/renderer/resolution/width=1280', '--/app/renderer/resolution/height=720', '--/app/window/width=1440', '--/app/window/height=900', '--/renderer/multiGpu/enabled=True', '--/app/fastShutdown=True', '--/app/installSignalHandlers=0', '--ext-folder', 'C:\\Users\\Robo Industrial\\Downloads\\isaac-sim/exts', '--ext-folder', 'C:\\Users\\Robo Industrial\\Downloads\\isaac-sim/apps', '--/physics/cudaDevice=0', '--/plugins/carb.tasking.plugin/threadCount=20', '--/plugins/omni.tbb.globalcontrol/maxThreadCount=20', '--portable']
+Passing the following args to the base kit application:  []
+Warp 1.13.0 initialized:
+   CUDA Toolkit 12.9, Driver 13.1
+   Devices:
+     "cpu"      : "Intel64 Family 6 Model 151 Stepping 2, GenuineIntel"
+     "cuda:0"   : "NVIDIA GeForce RTX 5070" (12 GiB, sm_120, mempool enabled)
+   Kernel cache:
+     \\?\C:\Users\Robo Industrial\AppData\Local\NVIDIA\warp\Cache\1.13.0
+Bridge habilitado. Abrindo USD
+/World/iw_hub/chassis/RPLIDAR_S2E_FRONT Xform []
+/World/iw_hub/chassis/RPLIDAR_S2E_FRONT/RPLidar_S2E OmniLidar []
+/World/iw_hub/chassis/RPLIDAR_S2E_FRONT/RPLidar_mesh Mesh []
+/World/iw_hub/chassis/RPLIDAR_S2E_BACK Xform []
+/World/iw_hub/chassis/RPLIDAR_S2E_BACK/RPLidar_S2E OmniLidar []
+/World/iw_hub/chassis/RPLIDAR_S2E_BACK/RPLidar_mesh Mesh []
+/World/iw_hub/ROS_Odom/OnPlaybackTick OmniGraphNode [('node:type', 'omni.graph.action.OnPlaybackTick', '[]'), ('node:typeVersion', '2', '[]')]
+/World/iw_hub/ROS_Odom/Context OmniGraphNode [('inputs:domain_id', 'None', '[]'), ('inputs:useDomainIDEnvVar', 'None', '[]'), ('node:type', 'isaacsim.ros2.bridge.ROS2Context', '[]'), ('node:typeVersion', '2', '[]')]
+/World/iw_hub/ROS_Odom/ReadSimTime OmniGraphNode [('inputs:referenceTimeDenominator', 'None', '[]'), ('inputs:referenceTimeNumerator', 'None', '[]'), ('inputs:resetOnStop', 'True', '[]'), ('node:type', 'isaacsim.core.nodes.IsaacReadSimulationTime', '[]'), ('node:typeVersion', '1', '[]')]
+/World/iw_hub/ROS_Odom/TFOdom2Robot OmniGraphNode [('inputs:childFrameId', 'chassis', '[]'), ('inputs:context', 'None', "[Sdf.Path('/World/iw_hub/ROS_Odom/Context.outputs:context')]"), ('inputs:execIn', 'None', "[Sdf.Path('/World/iw_hub/ROS_Odom/OnPlaybackTick.outputs:tick')]"), ('inputs:nodeNamespace', '', '[]'), ('inputs:parentFrameId', 'odom', '[]'), ('inputs:qosProfile', 'None', '[]'), ('inputs:queueSize', 'None', '[]'), ('inputs:rotation', 'None', "[Sdf.Path('/World/iw_hub/ROS_Odom/ComputeOdometry.outputs:orientation')]"), ('inputs:staticPublisher', 'None', '[]'), ('inputs:timeStamp', 'None', "[Sdf.Path('/World/iw_hub/ROS_Odom/ReadSimTime.outputs:simulationTime')]"), ('inputs:topicName', 'None', '[]'), ('inputs:translation', 'None', "[Sdf.Path('/World/iw_hub/ROS_Odom/ComputeOdometry.outputs:position')]"), ('node:type', 'isaacsim.ros2.bridge.ROS2PublishRawTransformTree', '[]'), ('node:typeVersion', '1', '[]')]
+/World/iw_hub/ROS_Odom/ComputeOdometry OmniGraphNode [('inputs:execIn', 'None', "[Sdf.Path('/World/iw_hub/ROS_Odom/OnPlaybackTick.outputs:tick')]"), ('node:type', 'isaacsim.core.nodes.IsaacComputeOdometry', '[]'), ('node:typeVersion', '1', '[]')]
+/World/iw_hub/ROS_Odom/PublisherOdometry OmniGraphNode [('inputs:angularVelocity', 'None', "[Sdf.Path('/World/iw_hub/ROS_Odom/ComputeOdometry.outputs:angularVelocity')]"), ('inputs:chassisFrameId', 'chassis', '[]'), ('inputs:context', 'None', "[Sdf.Path('/World/iw_hub/ROS_Odom/Context.outputs:context')]"), ('inputs:execIn', 'None', "[Sdf.Path('/World/iw_hub/ROS_Odom/ComputeOdometry.outputs:execOut')]"), ('inputs:linearVelocity', 'None', "[Sdf.Path('/World/iw_hub/ROS_Odom/ComputeOdometry.outputs:linearVelocity')]"), ('inputs:nodeNamespace', '', '[]'), ('inputs:odomFrameId', 'None', '[]'), ('inputs:orientation', 'None', "[Sdf.Path('/World/iw_hub/ROS_Odom/ComputeOdometry.outputs:orientation')]"), ('inputs:position', 'None', "[Sdf.Path('/World/iw_hub/ROS_Odom/ComputeOdometry.outputs:position')]"), ('inputs:publishRawVelocities', 'None', '[]'), ('inputs:qosProfile', 'None', '[]'), ('inputs:queueSize', 'None', '[]'), ('inputs:robotFront', 'None', '[]'), ('inputs:timeStamp', 'None', "[Sdf.Path('/World/iw_hub/ROS_Odom/ReadSimTime.outputs:simulationTime')]"), ('inputs:topicName', '/odom', '[]'), ('node:type', 'isaacsim.ros2.bridge.ROS2PublishOdometry', '[]'), ('node:typeVersion', '1', '[]')]
+/World/iw_hub/DriveGraph/OnPlaybackTick OmniGraphNode [('node:type', 'omni.graph.action.OnPlaybackTick', '[]'), ('node:typeVersion', '2', '[]')]
+/World/iw_hub/DriveGraph/DifferentialController OmniGraphNode [('inputs:angularVelocity', 'None', "[Sdf.Path('/World/iw_hub/DriveGraph/break_3_vector.outputs:z')]"), ('inputs:dt', 'None', '[]'), ('inputs:execIn', 'None', "[Sdf.Path('/World/iw_hub/DriveGraph/OnPlaybackTick.outputs:tick')]"), ('inputs:linearVelocity', 'None', "[Sdf.Path('/World/iw_hub/DriveGraph/break_3_vector_01.outputs:x')]"), ('inputs:maxAcceleration', 'None', '[]'), ('inputs:maxAngularAcceleration', 'None', '[]'), ('inputs:maxAngularSpeed', 'None', '[]'), ('inputs:maxDeceleration', 'None', '[]'), ('inputs:maxLinearSpeed', 'None', '[]'), ('inputs:maxWheelSpeed', 'None', '[]'), ('inputs:wheelDistance', '0.579259991645813', '[]'), ('inputs:wheelRadius', '0.07999999821186066', '[]'), ('node:type', 'isaacsim.robot.wheeled_robots.DifferentialController', '[]'), ('node:typeVersion', '1', '[]')]
+/World/iw_hub/DriveGraph/ArticulationController OmniGraphNode [('inputs:effortCommand', 'None', '[]'), ('inputs:execIn', 'None', "[Sdf.Path('/World/iw_hub/DriveGraph/OnPlaybackTick.outputs:tick')]"), ('inputs:jointIndices', 'None', '[]'), ('inputs:jointNames', 'None', "[Sdf.Path('/World/iw_hub/DriveGraph/ArrayNames.outputs:array')]"), ('inputs:positionCommand', 'None', '[]'), ('inputs:robotPath', 'None', '[]'), ('inputs:velocityCommand', 'None', "[Sdf.Path('/World/iw_hub/DriveGraph/DifferentialController.outputs:velocityCommand')]"), ('node:type', 'isaacsim.core.nodes.IsaacArticulationController', '[]'), ('node:typeVersion', '1', '[]')]
+/World/iw_hub/DriveGraph/ArrayNames OmniGraphNode [('inputs:arraySize', '2', '[]'), ('inputs:arrayType', 'token[]', '[]'), ('inputs:input0', 'None', '[]'), ('inputs:input1', 'left_wheel_joint', '[]'), ('node:type', 'omni.graph.nodes.ConstructArray', '[]'), ('node:typeVersion', '1', '[]')]
+/World/iw_hub/DriveGraph/ros2_subscribe_twist OmniGraphNode [('inputs:context', 'None', '[]'), ('inputs:execIn', 'None', "[Sdf.Path('/World/iw_hub/DriveGraph/OnPlaybackTick.outputs:tick')]"), ('inputs:nodeNamespace', 'None', '[]'), ('inputs:qosProfile', 'None', '[]'), ('inputs:queueSize', 'None', '[]'), ('inputs:topicName', 'None', '[]'), ('node:type', 'isaacsim.ros2.bridge.ROS2SubscribeTwist', '[]'), ('node:typeVersion', '1', '[]')]
+/World/iw_hub/DriveGraph/break_3_vector OmniGraphNode [('inputs:tuple', 'None', "[Sdf.Path('/World/iw_hub/DriveGraph/ros2_subscribe_twist.outputs:angularVelocity')]"), ('node:type', 'omni.graph.nodes.BreakVector3', '[]'), ('node:typeVersion', '1', '[]')]
+/World/iw_hub/DriveGraph/break_3_vector_01 OmniGraphNode [('inputs:tuple', 'None', "[Sdf.Path('/World/iw_hub/DriveGraph/ros2_subscribe_twist.outputs:linearVelocity')]"), ('node:type', 'omni.graph.nodes.BreakVector3', '[]'), ('node:typeVersion', '1', '[]')]
+/World/ActionGraph/on_playback_tick OmniGraphNode [('node:type', 'omni.graph.action.OnPlaybackTick', '[]'), ('node:typeVersion', '2', '[]')]
+/World/ActionGraph/isaac_create_render_product OmniGraphNode [('inputs:enabled', 'None', '[]'), ('inputs:execIn', 'None', "[Sdf.Path('/World/ActionGraph/isaac_run_one_simulation_frame.outputs:step')]"), ('inputs:height', 'None', '[]'), ('inputs:width', 'None', '[]'), ('node:type', 'isaacsim.core.nodes.IsaacCreateRenderProduct', '[]'), ('node:typeVersion', '3', '[]')]
+/World/ActionGraph/isaac_compute_rtx_lidar_flat_scan OmniGraphNode [('inputs:azimuthBufferSize', 'None', '[]'), ('inputs:azimuthDataType', 'None', '[]'), ('inputs:azimuthPtr', 'None', '[]'), ('inputs:bufferSize', 'None', '[]'), ('inputs:cudaDeviceIndex', 'None', '[]'), ('inputs:dataPtr', 'None', '[]'), ('inputs:distanceBufferSize', 'None', '[]'), ('inputs:distanceDataType', 'None', '[]'), ('inputs:distancePtr', 'None', '[]'), ('inputs:exec', 'None', "[Sdf.Path('/World/ActionGraph/on_playback_tick.outputs:tick')]"), ('inputs:intensityBufferSize', 'None', '[]'), ('inputs:intensityDataType', 'None', '[]'), ('inputs:intensityPtr', 'None', '[]'), ('inputs:renderProductPath', 'None', "[Sdf.Path('/World/ActionGraph/isaac_create_render_product.outputs:renderProductPath')]"), ('node:type', 'isaacsim.sensors.rtx.IsaacComputeRTXLidarFlatScan', '[]'), ('node:typeVersion', '3', '[]')]
+/World/ActionGraph/isaac_compute_rtx_lidar_flat_scan_01 OmniGraphNode [('inputs:azimuthBufferSize', 'None', '[]'), ('inputs:azimuthDataType', 'None', '[]'), ('inputs:azimuthPtr', 'None', '[]'), ('inputs:bufferSize', 'None', '[]'), ('inputs:cudaDeviceIndex', 'None', '[]'), ('inputs:dataPtr', 'None', '[]'), ('inputs:distanceBufferSize', 'None', '[]'), ('inputs:distanceDataType', 'None', '[]'), ('inputs:distancePtr', 'None', '[]'), ('inputs:exec', 'None', '[]'), ('inputs:intensityBufferSize', 'None', '[]'), ('inputs:intensityDataType', 'None', '[]'), ('inputs:intensityPtr', 'None', '[]'), ('inputs:renderProductPath', 'None', "[Sdf.Path('/World/ActionGraph/isaac_create_render_product_01.outputs:renderProductPath')]"), ('node:type', 'isaacsim.sensors.rtx.IsaacComputeRTXLidarFlatScan', '[]'), ('node:typeVersion', '3', '[]')]
+/World/ActionGraph/isaac_create_render_product_01 OmniGraphNode [('inputs:enabled', 'None', '[]'), ('inputs:execIn', 'None', '[]'), ('inputs:height', 'None', '[]'), ('inputs:width', 'None', '[]'), ('node:type', 'isaacsim.core.nodes.IsaacCreateRenderProduct', '[]'), ('node:typeVersion', '3', '[]')]
+/World/ActionGraph/isaac_run_one_simulation_frame OmniGraphNode [('inputs:execIn', 'None', "[Sdf.Path('/World/ActionGraph/on_playback_tick.outputs:tick')]"), ('node:type', 'isaacsim.core.nodes.OgnIsaacRunOneSimulationFrame', '[]'), ('node:typeVersion', '1', '[]')]
+/World/ActionGraph/ros2_rtx_lidar_helper OmniGraphNode [('inputs:context', 'None', '[]'), ('inputs:enabled', 'None', '[]'), ('inputs:enableObjectIdMap', 'None', '[]'), ('inputs:execIn', 'None', "[Sdf.Path('/World/ActionGraph/isaac_create_render_product.outputs:execOut')]"), ('inputs:frameId', 'lidar_front', '[]'), ('inputs:frameSkipCount', 'None', '[]'), ('inputs:fullScan', 'None', '[]'), ('inputs:nodeNamespace', 'None', '[]'), ('inputs:objectIdMapTopicName', 'None', '[]'), ('inputs:qosProfile', 'None', '[]'), ('inputs:queueSize', 'None', '[]'), ('inputs:renderProductPath', 'None', "[Sdf.Path('/World/ActionGraph/isaac_create_render_product.outputs:renderProductPath')]"), ('inputs:resetSimulationTimeOnStop', 'None', '[]'), ('inputs:selectedMetadata', 'None', '[]'), ('inputs:showDebugView', 'True', '[]'), ('inputs:topicName', 'scan_front', '[]'), ('inputs:type', 'None', '[]'), ('inputs:useSystemTime', 'None', '[]'), ('node:type', 'isaacsim.ros2.bridge.ROS2RtxLidarHelper', '[]'), ('node:typeVersion', '3', '[]')]
+/World/ActionGraph/ros2_rtx_lidar_helper_01 OmniGraphNode [('inputs:context', 'None', '[]'), ('inputs:enabled', 'None', '[]'), ('inputs:enableObjectIdMap', 'None', '[]'), ('inputs:execIn', 'None', "[Sdf.Path('/World/ActionGraph/isaac_create_render_product_01.outputs:execOut')]"), ('inputs:frameId', 'simli_lidar', '[]'), ('inputs:frameSkipCount', 'None', '[]'), ('inputs:fullScan', 'None', '[]'), ('inputs:nodeNamespace', 'None', '[]'), ('inputs:objectIdMapTopicName', 'None', '[]'), ('inputs:qosProfile', 'None', '[]'), ('inputs:queueSize', 'None', '[]'), ('inputs:renderProductPath', 'None', "[Sdf.Path('/World/ActionGraph/isaac_create_render_product_01.outputs:renderProductPath')]"), ('inputs:resetSimulationTimeOnStop', 'None', '[]'), ('inputs:selectedMetadata', 'None', '[]'), ('inputs:showDebugView', 'None', '[]'), ('inputs:topicName', 'None', '[]'), ('inputs:type', 'None', '[]'), ('inputs:useSystemTime', 'None', '[]'), ('node:type', 'isaacsim.ros2.bridge.ROS2RtxLidarHelper', '[]'), ('node:typeVersion', '3', '[]')]
+/World/ROS2Clock/OnPlaybackTick OmniGraphNode [('node:type', 'omni.graph.action.OnPlaybackTick', '[]'), ('node:typeVersion', '2', '[]')]
+/World/ROS2Clock/ReadSimTime OmniGraphNode [('inputs:referenceTimeDenominator', 'None', '[]'), ('inputs:referenceTimeNumerator', 'None', '[]'), ('inputs:resetOnStop', 'True', '[]'), ('node:type', 'isaacsim.core.nodes.IsaacReadSimulationTime', '[]'), ('node:typeVersion', '1', '[]')]
+/World/ROS2Clock/PublishClock OmniGraphNode [('inputs:context', 'None', "[Sdf.Path('/World/ROS2Clock/Context.outputs:context')]"), ('inputs:execIn', 'None', "[Sdf.Path('/World/ROS2Clock/OnPlaybackTick.outputs:tick')]"), ('inputs:nodeNamespace', 'None', '[]'), ('inputs:qosProfile', 'None', '[]'), ('inputs:queueSize', 'None', '[]'), ('inputs:timeStamp', 'None', "[Sdf.Path('/World/ROS2Clock/ReadSimTime.outputs:simulationTime')]"), ('inputs:topicName', 'None', '[]'), ('node:type', 'isaacsim.ros2.bridge.ROS2PublishClock', '[]'), ('node:typeVersion', '1', '[]')]
+/World/ROS2Clock/Context OmniGraphNode [('inputs:domain_id', 'None', '[]'), ('inputs:useDomainIDEnvVar', 'None', '[]'), ('node:type', 'isaacsim.ros2.bridge.ROS2Context', '[]'), ('node:typeVersion', '2', '[]')]
+Cena pronta, simulacao em Play
+[2m2026-11-30T02:12:53.744207Z[0m [33m WARN[0m ThreadId(01) [2mzenoh_config[0m[2m:[0m `routing.router.peers_failover_brokering` is deprecated and has no effect; please remove it from your configuration
+[2m2026-11-30T02:12:53.744231Z[0m [33m WARN[0m ThreadId(01) [2mzenoh_config[0m[2m:[0m routing.peer.mode` and `routing.peer.linkstate` are deprecated and have no effect; please remove them from your configuration
+[11.560s] [ext: isaacsim.sensors.rtx.nodes-0.1.0] startup
+[11.579s] [ext: isaacsim.ros2.core-1.9.1] startup
+[11.885s] Attempting to load system rclpy
+[11.885s] Could not import system rclpy: No module named 'rclpy'
+[11.885s] Attempting to load internal rclpy for ROS Distro: jazzy
+[12.144s] rclpy loaded
+[12.453s] [ext: isaacsim.ros2.nodes-1.18.11] startup
+[12.563s] [ext: isaacsim.ros2.examples-1.2.3] startup
+[12.572s] [ext: isaacsim.ros2.ui-1.6.4] startup
+[12.951s] [ext: isaacsim.ros2.bridge-5.1.1] startup
+2026-11-30T02:12:53Z [15,553ms] [Warning] [omni.physx.plugin] Detected an articulation at /World/iw_hub with more than 4 velocity iterations being added to a TGS scene.The related behavior changed recently, please consult the changelog. This warning will only print once.
+2026-11-30T02:12:53Z [15,833ms] [Warning] [isaacsim.sensors.rtx.plugin] IsaacComputeRTXLidarFlatScan is deprecated and will be removed in a future release. Use the GenericModelOutput annotator directly to access full-scan RTX Lidar data.
+2026-11-30T02:12:53Z [15,833ms] [Error] [isaacsim.sensors.rtx.plugin] IsaacComputeRTXLidarFlatScan: renderProductPath input is empty. Skipping execution.
+[2m2026-11-30T02:12:54.003001Z[0m [33m WARN[0m ThreadId(01) [2mzenoh_config[0m[2m:[0m `routing.router.peers_failover_brokering` is deprecated and has no effect; please remove it from your configuration
+[2m2026-11-30T02:12:54.003023Z[0m [33m WARN[0m ThreadId(01) [2mzenoh_config[0m[2m:[0m routing.peer.mode` and `routing.peer.linkstate` are deprecated and have no effect; please remove them from your configuration
