@@ -5,7 +5,7 @@ app = SimulationApp({"headless": False})
 try:
     import omni.usd
     from pxr import Sdf, Usd
-    scene = Path(__file__).resolve().parents[1] / "assents/robots/iw_hub_demo.usd"
+    scene = Path(__file__).resolve().parents[1] / "assets/robots/iw_hub_demo.usd"
     layer = Sdf.Layer.FindOrOpen(str(scene))
     print("REFERENCIAS", layer.GetExternalReferences(), flush=True)
     stage = Usd.Stage.Open(str(scene))

@@ -19,7 +19,7 @@ dll_handle = os.add_dll_directory(dll_dir)
 omni.kit.app.get_app().get_extension_manager().set_extension_enabled_immediate("isaacsim.ros2.bridge", True)
 print("Bridge habilitado. Abrindo USD", flush=True)
 ctx = omni.usd.get_context()
-ctx.open_stage(str(root / "assents/robots/iw_hub_demo.usd"))
+ctx.open_stage(str(root / "assets/robots/iw_hub_demo.usd"))
 for _ in range(5):
     app.update()
 while ctx.get_stage_loading_status()[2]:

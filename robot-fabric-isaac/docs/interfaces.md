@@ -1,17 +1,18 @@
-﻿# Interfaces da demonstração iw_hub
+# Como o iw_hub conversa com o ROS 2
 
-| Interface | Tipo | Uso |
-|---|---|---|
-| /clock | rosgraph_msgs/msg/Clock | Tempo simulado de Isaac, SLAM, RViz e controle |
-| /cmd_vel | geometry_msgs/msg/Twist | Comando diferencial para DriveGraph |
-| /odom | nav_msgs/msg/Odometry | Pose e confirmação de parada antes de manipular a carga |
-| /scan_front | sensor_msgs/msg/LaserScan | Varredura em lidar_front usada pelo SLAM, pelo planejador e pela proteção frontal |
-| /map | nav_msgs/msg/OccupancyGrid | Grade produzida pelo SLAM Toolbox a 0,05 m/célula |
-| /goal_pose | geometry_msgs/msg/PoseStamped | Meta de navegação |
-| /plan e /trail | nav_msgs/msg/Path | Plano corrente e percurso medido no referencial map |
+O Isaac Sim publica o relógio da simulação e as leituras do LiDAR frontal e das juntas. Com o raio das rodas e a distância entre elas, o nó `wheel_odometry` calcula quanto o iw_hub andou e girou. O SLAM Toolbox usa a varredura frontal e as transformações para montar uma grade com células de 5 cm.
 
-O SLAM publica map → odom. O grafo do iw_hub publica odom → chassis. O launch do projeto inicia chassis_lidar_front em /tf_static, com translação (0,283198; 0,018104; 0,180890) m e orientação identidade. O controle solicita as transformações no timestamp de /scan_front. A transformação original world → odom fica em um tópico de diagnóstico separado para preservar a árvore TF.
+| Tópico | O que passa por ele |
+| --- | --- |
+| `/clock` | Tempo da simulação |
+| `/wheel_states` | Leituras das juntas usadas pela odometria |
+| `/odom` | Posição e velocidade estimadas pelas rodas |
+| `/scan_front` | Distâncias medidas pelo LiDAR frontal |
+| `/map` | Grade de ocupação produzida pelo SLAM Toolbox |
+| `/cmd_vel` | Velocidades linear e angular enviadas ao acionamento do iw_hub |
+| `/clicked_point` | Ponto escolhido no RViz com **Publish Point** |
+| `/goal_pose`, `/plan`, `/trail` | Destino, rota e percurso exibidos no RViz |
 
-O projeto usa o domínio ROS 41 e o transporte rmw_zenoh_cpp. O workspace Jazzy fornece as bibliotecas e executáveis. O Isaac usa seu próprio Python e carrega as bibliotecas de comunicação do Jazzy. Os perfis Carter da cópia local de delivery-robot usam base_link e /scan. A demonstração carrega a configuração do iw_hub e o grafo ROS da cena local.
+O SLAM Toolbox liga `map` a `odom`. A odometria das rodas liga `odom` a `chassis`. A posição fixa do LiDAR é publicada pelo nó `chassis_lidar_front` em `/tf_static`. O planejador usa a transformação correspondente ao instante da leitura do laser.
 
-O diretório de cada execução contém as requisições e confirmações do acoplamento, do bloqueio e da entrega. O estado da simulação fica na camada de sessão USD. O A* recebe a grade e os retornos do laser. A posição do bloqueio permite verificar a mudança de travessia depois do cálculo do caminho.
+A câmera faz parte da cena no Isaac Sim. O detector lê os pixels, reconhece as placas ArUco e grava as observações em `camera.json` na pasta da sessão. O processo de missão usa a pose estimada pelo ROS 2 para localizar as placas no mapa. Os nós trocam mensagens pelo Zenoh no domínio ROS 41.

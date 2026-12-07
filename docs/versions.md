@@ -1,37 +1,5 @@
-# Versões e compatibilidade
+# Ambiente de execução
 
-Baseline escolhida: ROS 2 Jazzy, Ubuntu 24.04 nos processos ROS, Nav2 Jazzy,
-SLAM Toolbox Jazzy e Isaac Sim 5.1.0 em instalação separada com GPU compatível.
-Não compartilhe o Python interno do Isaac com o venv/processos rclpy.
+O MVP roda no Windows com Isaac Sim e ROS 2 Jazzy. O Pixi monta o ambiente dos processos ROS, como SLAM Toolbox e RViz. O Isaac Sim roda com o Python da própria instalação e carrega o bridge Jazzy para conversar com esses processos.
 
-Referências oficiais:
-
-- [Isaac Sim v5.1.0 README](https://github.com/isaac-sim/IsaacSim/blob/v5.1.0/README.md).
-- [ROS 2 Bridge v5.1.0 CHANGELOG](https://github.com/isaac-sim/IsaacSim/blob/v5.1.0/source/extensions/isaacsim.ros2.bridge/docs/CHANGELOG.md):
-  declara adição de Jazzy e atualização das bibliotecas internas Humble/Jazzy.
-- [Workspaces oficiais NVIDIA](https://github.com/isaac-sim/IsaacSim-ros_workspaces):
-  contém `jazzy_ws` e `humble_ws`.
-- [Nav2 branch Jazzy](https://github.com/ros-navigation/navigation2/tree/jazzy):
-  referência para os parâmetros e o bringup.
-- [SLAM Toolbox Jazzy launch oficial](https://github.com/SteveMacenski/slam_toolbox/blob/jazzy/launch/online_async_launch.py):
-  composição inclui a transição de lifecycle oferecida pelo pacote.
-- [ROS Jazzy Ubuntu debs](https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html),
-  [Nav2](https://docs.nav2.org/getting_started/index.html),
-  [SLAM Toolbox](https://docs.ros.org/en/jazzy/p/slam_toolbox/),
-  [Isaac instalação ROS](https://docs.isaacsim.omniverse.nvidia.com/5.1.0/installation/install_ros.html).
-
-A compatibilidade declarada pelos componentes requer validação integrada.
-O README do Isaac v5.1 recomenda
-Ubuntu 22.04 para build do simulador e ressalva build em 24.04 com GCC 11;
-isso não muda o alvo Ubuntu 24.04 do contêiner ROS separado.
-
-## Recursos do simulador
-
-O README oficial v5.1 lista RTX 4080 como mínimo de workstation e A40 para
-datacenter, além de driver NVIDIA adequado e Internet para assets/extensões.
-Use o [Compatibility Checker e requisitos completos da NVIDIA](https://docs.isaacsim.omniverse.nvidia.com/5.1.0/installation/requirements.html)
-antes de escolher a máquina; GPU com CUDA apenas não garante suporte RTX.
-Memória RAM, VRAM e disco exigidos dependem da cena e dos sensores; reserve,
-como orçamento inicial de desenvolvimento (não mínimo oficial), 64 GB de RAM,
-16 GB ou mais de VRAM e 100 GB livres, e meça o cenário escolhido.
-Registre versão/driver/GPU/RAM/FPS e taxas dos sensores na primeira validação.
+Os pacotes Robot Fabric em `src/` têm como referência o ROS 2 Jazzy no Ubuntu 24.04, com Nav2 e SLAM Toolbox da mesma distribuição. O Dockerfile na raiz prepara esse ambiente ROS. A integração de referência usa Isaac Sim 5.1.0 em uma instalação separada.
