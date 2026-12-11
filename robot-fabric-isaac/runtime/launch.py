@@ -54,7 +54,8 @@ def delivery_environment():
     probe = """from ament_index_python.packages import get_packages_with_prefixes
 required = {'robot_fabric_bringup', 'robot_fabric_interfaces', 'robot_fabric_missions',
             'slam_toolbox', 'nav2_bringup', 'nav2_mppi_controller', 'nav2_collision_monitor',
-            'nav2_velocity_smoother', 'teleop_twist_keyboard', 'rviz2'}
+            'nav2_velocity_smoother', 'nav2_planner', 'nav2_controller', 'nav2_bt_navigator',
+            'teleop_twist_keyboard', 'rviz2'}
 missing = sorted(required - get_packages_with_prefixes().keys())
 if missing:
     raise SystemExit("Pacotes ROS indisponíveis no Pixi/overlay: " + ", ".join(missing))

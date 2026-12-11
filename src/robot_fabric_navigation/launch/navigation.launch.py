@@ -1,3 +1,4 @@
+from math import hypot
 from pathlib import Path
 import tempfile
 import yaml
@@ -41,7 +42,7 @@ def setup(context):
     monitor['cmd_vel_in_topic'] = '/cmd_vel_smoothed'
     smoother = params['velocity_smoother']['ros__parameters']
     gate = Node(package='robot_fabric_navigation', executable='motion_gate',
-                        parameters=[{'use_sim_time': sim_time, 'require_map': mode == 'operation',
+                        parameters=[{'use_sim_time': sim_time, 'require_map': True,
                                      'command_sink': platform.get('command_sink', ''),
                                      'scan_topic': scan_topic,
                                      'max_forward': smoother['max_velocity'][0],
@@ -52,7 +53,17 @@ def setup(context):
             target_action=gate, on_exit=[EmitEvent(event=Shutdown(reason='Motion gate stopped'))])),
         gate,
     ])
+    params['bt_navigator']['ros__parameters']['default_nav_to_pose_bt_xml'] = str(
+        nav_share / 'config/replan.xml')
     if mode == 'mapping':
+        global_costmap = params['global_costmap']['global_costmap']['ros__parameters']
+        global_costmap['track_unknown_space'] = True
+        planner = params['planner_server']['ros__parameters']['GridBased']
+        planner.update(allow_unknown=False, tolerance=0.10)
+        params['bt_navigator']['ros__parameters']['navigators'] = ['navigate_to_pose']
+        params_file = Path(parameters_dir.name) / 'nav2-mapping.yaml'
+        params_file.write_text(yaml.safe_dump(params))
+        clearance = max(hypot(x, y) for x, y in yaml.safe_load(footprint)) + 0.10
         slam_share = Path(share('slam_toolbox'))
         params = merge(yaml.safe_load((slam_share / 'config/mapper_params_online_async.yaml').read_text()),
                        yaml.safe_load((nav_share / 'config/slam.yaml').read_text()))
@@ -68,15 +79,29 @@ def setup(context):
         params['slam_toolbox']['ros__parameters']['use_sim_time'] = sim_time
         slam_file = Path(parameters_dir.name) / 'slam.yaml'
         slam_file.write_text(yaml.safe_dump(params))
+        nodes = [
+            ('nav2_planner', 'planner_server', []),
+            ('nav2_controller', 'controller_server', [('cmd_vel', '/cmd_vel_explore')]),
+            ('nav2_velocity_smoother', 'velocity_smoother', [('cmd_vel', '/cmd_vel_mapping')]),
+            ('nav2_collision_monitor', 'collision_monitor', []),
+            ('nav2_bt_navigator', 'bt_navigator', []),
+        ]
+        actions.extend(
+            Node(package=package, executable=name, name=name, parameters=[str(params_file)],
+                 remappings=remappings, output='screen')
+            for package, name, remappings in nodes
+        )
+        explorer = Node(package='robot_fabric_navigation', executable='frontier_explorer',
+                        parameters=[{'use_sim_time': sim_time, 'frontier_clearance': clearance}],
+                        output='screen')
         actions.extend([
-            Node(package='nav2_velocity_smoother', executable='velocity_smoother',
-                 parameters=[smoother], remappings=[('cmd_vel', '/cmd_vel_teleop')], output='screen'),
-            Node(package='nav2_collision_monitor', executable='collision_monitor',
-                 parameters=[monitor], output='screen'),
             Node(package='nav2_lifecycle_manager', executable='lifecycle_manager',
                  name='lifecycle_manager_mapping_motion',
                  parameters=[{'use_sim_time': sim_time, 'autostart': True,
-                              'node_names': ['velocity_smoother', 'collision_monitor']}], output='screen'),
+                              'node_names': [name for _, name, _ in nodes]}], output='screen'),
+            RegisterEventHandler(OnProcessExit(
+                target_action=explorer, on_exit=[EmitEvent(event=Shutdown(reason='Frontier explorer stopped'))])),
+            explorer,
         ])
         # Use upstream lifecycle transitions instead of leaving the SLAM node inactive.
         actions.append(IncludeLaunchDescription(
@@ -87,8 +112,6 @@ def setup(context):
         map_file = Path(LaunchConfiguration('map').perform(context)).expanduser()
         if not map_file.is_file():
             raise ValueError('operation requires map:=/absolute/path/map.yaml')
-        params['bt_navigator']['ros__parameters']['default_nav_to_pose_bt_xml'] = str(
-            nav_share / 'config/replan.xml')
         params_file = Path(parameters_dir.name) / 'nav2.yaml'
         params_file.write_text(yaml.safe_dump(params))
         actions.append(IncludeLaunchDescription(

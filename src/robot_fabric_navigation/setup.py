@@ -12,4 +12,7 @@ setup(name=name, version='0.1.0', packages=find_packages(exclude=['test']),
       data_files=data, install_requires=['setuptools'], zip_safe=True,
       maintainer='Robot Fabric contributors', maintainer_email='maintainers@example.com',
       description='SLAM and Nav2 configuration', license='Apache-2.0',
-      entry_points={'console_scripts': ['motion_gate = robot_fabric_navigation.motion:main']})
+      entry_points={'console_scripts': [
+          'motion_gate = robot_fabric_navigation.motion:main',
+          'frontier_explorer = robot_fabric_navigation.exploration:main',
+      ]})

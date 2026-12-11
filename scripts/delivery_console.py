@@ -68,6 +68,23 @@ class Operator(Node):
         self.action = ActionClient(self, Deliver, '/deliver')
         self.pending = self.goal = self.result = None
         self.last_feedback = None
+        if self.mapping_clock:
+            self.explore_start = self.create_client(Trigger, '/exploration/start')
+            self.explore_stop = self.create_client(Trigger, '/exploration/stop')
+            self.create_subscription(String, '/exploration/status', self.exploration_feedback, 10)
+
+    def exploration_feedback(self, msg):
+        print('\n' + msg.data, flush=True)
+
+    def exploration(self, start):
+        response = self.service(self.explore_start if start else self.explore_stop, Trigger.Request())
+        print(response.message, flush=True)
+        return response.success
+
+    def block(self):
+        self.motion(False)
+        if self.mapping_clock:
+            self.exploration(False)
 
     def service(self, client, request):
         if not client.wait_for_service(timeout_sec=2):
@@ -171,6 +188,8 @@ class Operator(Node):
         self.update()
 
     def teleop(self):
+        if self.mapping_clock and not self.exploration(False):
+            return
         try:
             subprocess.run(['ros2', 'run', 'teleop_twist_keyboard', 'teleop_twist_keyboard',
                             '--ros-args', '-p', 'stamped:=false', '-p', 'speed:=0.12',
@@ -181,6 +200,7 @@ class Operator(Node):
     def save_map(self):
         prefix = input('Prefixo para salvar o mapa, sem extensão: ').strip()
         if prefix and self.motion(False):
+            self.exploration(False)
             script = Path(__file__).with_name('save_map.py')
             subprocess.run([sys.executable, str(script), prefix, '--use-sim-time',
                             'false' if self.mapping_clock == 'hardware' else 'true'], check=True)
@@ -191,13 +211,14 @@ class Operator(Node):
         print('d entregar  |  c carga colocada  |  r carga retirada  |  x cancelar  |  q sair')
         commands = {
             'l': self.list_stations, 'g': self.capture, 'e': lambda: self.motion(True),
-            'b': lambda: self.motion(False), 's': self.report_status, 'd': self.deliver,
+            'b': self.block, 's': self.report_status, 'd': self.deliver,
             'c': lambda: print(self.service(self.pickup, Trigger.Request()).message),
             'r': lambda: print(self.service(self.dropoff, Trigger.Request()).message), 'x': self.cancel,
         }
         if self.mapping_clock:
-            print('m teleoperação  |  v salvar mapa')
-            commands.update({'m': self.teleop, 'v': self.save_map})
+            print('a explorar  |  p parar exploração  |  m teleoperação  |  v salvar mapa')
+            commands.update({'a': lambda: self.exploration(True), 'p': lambda: self.exploration(False),
+                             'm': self.teleop, 'v': self.save_map})
         while True:
             self.update()
             print('> ', end='', flush=True)
@@ -232,7 +253,7 @@ def main():
         pass
     finally:
         try:
-            operator.motion(False)
+            operator.block()
         except RuntimeError as error:
             print(error)
         if operator.pending is not None or operator.goal is not None:

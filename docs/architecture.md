@@ -31,6 +31,8 @@ flowchart TD
 | `robot_fabric_interfaces` | Define a action de entrega e os serviços de estações. |
 | `robot_fabric_sim` | Fornece o cenário Gazebo, o bridge e o diagnóstico de dados e transformações. |
 
+O modo de mapeamento usa SLAM Toolbox para produzir o mapa e Nav2 para executar metas escolhidas pelo explorador de fronteiras. O planejador usa o mapa em atualização e restringe os planos ao espaço conhecido. A troca entre exploração e teleoperação aguarda o término confirmado da meta corrente. Os comandos de ambos os modos passam pelo suavizador, pelo Collision Monitor e pelo bloqueio de movimento antes de chegar à base. [Yamauchi, exploração baseada em fronteiras](https://doi.org/10.1109/CIRA.1997.613851)
+
 ## Contrato com a plataforma
 
 O launch `robot_fabric.launch.py` recebe o perfil da plataforma. O mesmo grafo de aplicação atende SITL e hardware em cada modo de operação. O perfil fornece o relógio, o tópico do LiDAR, o contorno, os limites de velocidade e a identificação do consumidor de comandos quando disponível. O Isaac Sim e o driver da base inicializam seus próprios dispositivos e adaptam seus sinais para o contrato ROS abaixo.
@@ -42,7 +44,8 @@ O SLAM Toolbox publica `map → odom` durante o levantamento. Na operação com 
 | `/scan` ou `/scan_front` no Isaac | `sensor_msgs/msg/LaserScan` | Percepção para SLAM, AMCL, mapas de custo e monitor de colisão. |
 | `/odom` | `nav_msgs/msg/Odometry` | Pose relativa e velocidade estimadas pelo movimento da base. |
 | `/clock` | `rosgraph_msgs/msg/Clock` | Tempo em simulação. A base física usa o relógio do sistema. |
-| `/cmd_vel_nav` ou `/cmd_vel_teleop` | `geometry_msgs/msg/Twist` | Entrada do suavizador nos modos de operação e de mapeamento. |
+| `/cmd_vel_nav` | `geometry_msgs/msg/Twist` | Entrada do suavizador no modo de operação. |
+| `/cmd_vel_explore` e `/cmd_vel_teleop` | `geometry_msgs/msg/Twist` | Entradas autônoma e manual no mapeamento. O explorador seleciona uma e publica em `/cmd_vel_mapping` para o suavizador. |
 | `/cmd_vel_smoothed` e `/cmd_vel_monitored` | `geometry_msgs/msg/Twist` | Estágios intermediários de comando. |
 | `/cmd_vel` | `geometry_msgs/msg/Twist` | Comando final do `motion_gate` ao driver ou bridge. |
 | `/robot/enable_motion` | `std_srvs/srv/SetBool` | Solicitação de habilitação ou bloqueio pelo operador. |

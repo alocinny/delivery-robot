@@ -6,7 +6,9 @@ Use o console aberto pela sessão ou execute `./scripts/robot.sh operator` em um
 | --- | --- |
 | `s` | Consulta o estado da base e mostra o primeiro pré-requisito indisponível. |
 | `e` e `b` | Solicitam habilitação ou bloqueio de movimento pelo software. |
-| `m` | Abre a teleoperação durante o mapeamento. Ctrl+C devolve o controle ao menu. |
+| `a` | Inicia uma rodada autônoma de exploração durante o mapeamento. Requer primeiro mapa e movimento habilitado. |
+| `p` | Interrompe a exploração e solicita o cancelamento da meta ativa. |
+| `m` | Solicita o fim da exploração e abre o teclado. A teleoperação assume após o término confirmado da meta. Ctrl+C volta ao menu. |
 | `v` | Salva o mapa e o grafo do mapeamento em um prefixo novo. |
 | `l` | Mostra os números, nomes e posições das estações. |
 | `g` | Grava a pose atual da base parada como estação. |

@@ -8,7 +8,7 @@ No Linux, o comando `./scripts/robot.sh session PERFIL.yaml mapping` é o mesmo 
 
 ## Validação no Isaac Sim
 
-Use o iw_hub e o galpão do projeto como referência. No Windows, compile com `.\run-mvp.ps1 -CompilarRos` e abra a cena com o console de mapeamento usando `.\run-mvp.ps1 -Mapa Empilhadeiras -ModoRos mapping`. O Isaac publica as leituras do LiDAR dianteiro e o relógio. A odometria é calculada com as velocidades medidas nas juntas. A sessão registra a geometria do modelo em `footprint.json`.
+Use o iw_hub e o galpão do projeto como referência. No Windows, compile com `.\run-mvp.ps1 -CompilarRos` e abra a cena com o console de mapeamento usando `.\run-mvp.ps1 -Mapa Empilhadeiras -ModoRos mapping`. O Isaac publica as leituras do LiDAR dianteiro e o relógio. A odometria é calculada com as velocidades medidas nas juntas. A sessão registra a geometria do modelo em `footprint.json`. Com o primeiro mapa no RViz, use `e` para habilitar, `a` para explorar, `p` para parar e `v` para salvar.
 
 No ambiente ROS 2 Jazzy com Nav2 e acesso à sessão do Isaac, compile com `./scripts/robot.sh build` e siga o [guia de integração](docs/isaac_sim.md). Ele cobre mapeamento, operação com mapa salvo e um ensaio de replanejamento com a barreira do cenário.
 

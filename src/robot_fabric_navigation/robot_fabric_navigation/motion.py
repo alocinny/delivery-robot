@@ -120,7 +120,7 @@ class MotionGate(Node):
         if self.require_map:
             # Query at a recent sensor time so a latched, stale map/odom transform is insufficient.
             if not self.tf.can_transform('map', 'odom', recent):
-                return 'localização map/odom indisponível; confira a pose inicial no RViz'
+                return 'localização map/odom indisponível ou atrasada'
         for name in self.lifecycle:
             if monotonic() - self.active_at.get(name, 0.0) > 1.3:
                 return f'{name} fora do estado ativo'
