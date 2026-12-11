@@ -23,15 +23,33 @@ def start(name,args,env=None):
     return p
 def delivery_environment():
     setup = root.parent / "install/local_setup.bat"
-    environment = os.environ.copy()
-    environment["FACTORY_ROS_SETUP"] = str(setup)
-    # The Pixi interpreter stays active. This batch file adds the repository overlay.
+    if not setup.is_file():
+        raise RuntimeError(f"Workspace ROS não encontrado em {setup}. Compile com -CompilarRos.")
+
+    # cmd.exe expects its own quoting rules. Run from the install directory so
+    # a workspace path with spaces never appears in the command interpreted by cmd.
+    cmd = os.environ.get("COMSPEC", "cmd.exe")
+    marker = "__DELIVERY_ROS_ENV__"
     result = subprocess.run(
-        [os.environ.get("COMSPEC", "cmd.exe"), "/d", "/c",
-         'call "%FACTORY_ROS_SETUP%" >nul && set'],
-        env=environment, capture_output=True, text=True, errors="replace", check=True,
+        f'"{cmd}" /d /u /s /c "call local_setup.bat && echo {marker} && set"',
+        executable=cmd,
+        cwd=setup.parent,
+        capture_output=True,
     )
-    environment.update(line.split("=", 1) for line in result.stdout.splitlines()
+    before, separator, exported = result.stdout.partition(marker.encode("utf-16-le"))
+    activation_log = run / "ros-setup.log"
+    # Record the setup messages only. The environment dump can contain credentials.
+    messages = before if separator or result.returncode else b""
+    activation_log.write_text(
+        messages.decode("utf-16-le", errors="replace").strip() + "\n" +
+        result.stderr.decode("utf-16-le", errors="replace").strip() + "\n",
+        encoding="utf-8",
+    )
+    if result.returncode or not separator:
+        raise RuntimeError(f"Falha ao carregar {setup} (código {result.returncode}). "
+                           f"Consulte {activation_log}.")
+
+    environment = dict(line.split("=", 1) for line in exported.decode("utf-16-le").splitlines()
                        if "=" in line and not line.startswith("="))
     probe = """from ament_index_python.packages import get_packages_with_prefixes
 required = {'robot_fabric_bringup', 'robot_fabric_interfaces', 'robot_fabric_missions',
@@ -41,7 +59,9 @@ missing = sorted(required - get_packages_with_prefixes().keys())
 if missing:
     raise SystemExit("Pacotes ROS indisponíveis no Pixi/overlay: " + ", ".join(missing))
 """
-    subprocess.run([sys.executable, "-c", probe], env=environment, check=True)
+    probe_result = subprocess.run([sys.executable, "-c", probe], env=environment)
+    if probe_result.returncode:
+        raise RuntimeError("O ambiente ROS ativado não passou na verificação de dependências.")
     return environment
 
 
