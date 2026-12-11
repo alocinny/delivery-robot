@@ -16,8 +16,10 @@ from tf2_ros import Buffer, TransformListener
 class BridgeCheck(Node):
     def __init__(self):
         super().__init__('check_bridge')
+        scan_topic = self.declare_parameter('scan_topic', '/scan').value
         self.declare_parameter('duration', 10.0)
         self.declare_parameter('require_map', False)
+        self.declare_parameter('simulation_clock', True)
         self.declare_parameter('require_motion', False)
         self.counts = Counter()
         self.clock_values = []
@@ -28,7 +30,7 @@ class BridgeCheck(Node):
         self.buffer = Buffer()
         self.listener = TransformListener(self.buffer, self)
         self.create_subscription(Clock, '/clock', self.on_clock, qos_profile_sensor_data)
-        self.create_subscription(LaserScan, '/scan', self.on_scan, qos_profile_sensor_data)
+        self.create_subscription(LaserScan, scan_topic, self.on_scan, qos_profile_sensor_data)
         self.create_subscription(Odometry, '/odom', self.on_odom, qos_profile_sensor_data)
 
     def on_clock(self, msg):
@@ -65,7 +67,8 @@ class BridgeCheck(Node):
         self.moved |= math.hypot(p.x-self.first_position[0], p.y-self.first_position[1]) > 0.05
 
     def validate(self, elapsed):
-        if len(self.clock_values) < 2 or self.clock_values[-1] <= self.clock_values[0]:
+        simulated = self.get_parameter('simulation_clock').value
+        if simulated and (len(self.clock_values) < 2 or self.clock_values[-1] <= self.clock_values[0]):
             self.errors.add('No advancing simulation clock')
         for key, minimum in [('scan', 5), ('odom', 5)]:
             if self.counts[key] < max(2, elapsed * minimum * 0.5):
@@ -73,14 +76,20 @@ class BridgeCheck(Node):
         if self.scan and self.odom:
             for msg in (self.scan, self.odom):
                 stamp = msg.header.stamp.sec + msg.header.stamp.nanosec * 1e-9
-                if not self.clock_values or abs(self.clock_values[-1] - stamp) > 1.0:
-                    self.errors.add('Sensor timestamp is not aligned with /clock within 1 s')
-            transforms = [('odom', 'base_link', self.odom.header.stamp),
-                          ('base_link', self.scan.header.frame_id, self.scan.header.stamp)]
+                if simulated:
+                    reference = self.clock_values[-1] if self.clock_values else 0.0
+                else:
+                    reference = self.get_clock().now().nanoseconds * 1e-9
+                if abs(reference - stamp) > 1.0:
+                    self.errors.add('Sensor timestamp is not aligned with the selected clock within 1 s')
+            odom = Time.from_msg(self.odom.header.stamp)
+            recent = Time(nanoseconds=max(0, odom.nanoseconds - 200_000_000))
+            transforms = [('odom', 'base_link', recent),
+                          ('base_link', self.scan.header.frame_id, Time())]
             if self.get_parameter('require_map').value:
-                transforms.append(('map', 'odom', self.odom.header.stamp))
+                transforms.append(('map', 'odom', recent))
             for target, source, stamp in transforms:
-                if not self.buffer.can_transform(target, source, Time.from_msg(stamp)):
+                if not self.buffer.can_transform(target, source, stamp):
                     self.errors.add(f'Missing TF at sensor timestamp: {target} <- {source}')
         if self.get_parameter('require_motion').value and not self.moved:
             self.errors.add('No translation greater than 5 cm observed')

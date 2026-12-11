@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <model name="validation_barrier_closed">
+    <static>true</static>
+    <link name="barrier">
+      <pose>0 0 0.425 0 0 0</pose>
+      <collision name="collision"><geometry><box><size>0.35 6.8 0.85</size></box></geometry></collision>
+      <visual name="visual">
+        <geometry><box><size>0.35 6.8 0.85</size></box></geometry>
+        <material><diffuse>0.91 0.55 0.08 1</diffuse></material>
+      </visual>
+    </link>
+  </model>
+</sdf>

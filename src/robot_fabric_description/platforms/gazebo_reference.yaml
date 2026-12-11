@@ -1,0 +1,15 @@
+extends: carter_short_range
+command_sink: /gazebo_bridge
+simulator:
+  asset: factory.sdf
+  description: Base diferencial de referência no Gazebo Harmonic
+  geometry_verified: true
+nav2:
+  local_costmap:
+    local_costmap:
+      ros__parameters:
+        footprint: '[[0.29, 0.26], [0.29, -0.26], [-0.29, -0.26], [-0.29, 0.26]]'
+  global_costmap:
+    global_costmap:
+      ros__parameters:
+        footprint: '[[0.29, 0.26], [0.29, -0.26], [-0.29, -0.26], [-0.29, 0.26]]'

@@ -1,8 +1,9 @@
-param([string]$Mapa = 'Industrial', [switch]$TestarBloqueio, [string]$PosicaoInicial)
+param([string]$Mapa = 'Industrial', [switch]$TestarBloqueio, [string]$PosicaoInicial, [switch]$SomentePlataforma)
 $ErrorActionPreference = 'Stop'
 $pixi = Join-Path $env:LOCALAPPDATA 'pixi\bin\pixi.exe'
 $manifest = 'C:\IsaacSim-ros_workspaces\jazzy_ws\pixi.toml'
 $env:FACTORY_RUN = Join-Path $PSScriptRoot ('runs\' + (Get-Date -Format yyyyMMdd-HHmmss-fff))
+$env:FACTORY_PLATFORM_ONLY = [int]$SomentePlataforma.IsPresent
 $env:FACTORY_BLOCK = [int]$TestarBloqueio.IsPresent
 if ($Mapa -notin @('Industrial','Original','Empilhadeiras') -and $Mapa -notmatch '^https://') {
     $Mapa = (Resolve-Path -LiteralPath $Mapa -ErrorAction Stop).Path

@@ -1,7 +1,31 @@
-# A cena no Isaac Sim
+# Validação no Isaac Sim com o iw_hub
 
-No MVP, o launcher abre o modelo local do iw_hub e carrega o galpão escolhido pelo operador. A cena traz um acionamento diferencial, um LiDAR frontal e uma câmera apontada para o chão. O bridge entrega as leituras ao ROS 2 e recebe os comandos de velocidade que movem as rodas.
+O Isaac Sim carrega o robô local e o galpão escolhido para o ensaio. O LiDAR dianteiro mede o ambiente. A odometria integra as velocidades das rodas lidas das juntas simuladas. No modo de integração, a cena fornece o relógio, recebe velocidades e registra o contorno do robô projetado no plano do chassi. O SLAM, o Nav2 e a aplicação de entregas rodam no workspace ROS 2.
 
-O LiDAR mede as distâncias até o que estiver ao redor do robô. O SLAM Toolbox reúne essas leituras ao longo do percurso para formar o mapa. A câmera tem outra função na mesma sessão. Ela lê o ID das placas no piso para que o operador possa associar um setor a uma área de parada.
+## Abrir a cena
 
-O fluxo em `src/` usa uma cena preparada à parte, com a plataforma e os sensores descritos no [perfil Carter](platforms.md). O script `scripts/run_isaac.py` abre um USD, habilita o bridge e inicia a simulação. Nessa cena, o grafo publica `/clock`, `/scan`, `/odom` e as transformações do robô e recebe um `geometry_msgs/Twist` em `/cmd_vel`.
+No Windows, use a instalação Isaac Sim e o ambiente Pixi Jazzy descritos no [guia do cenário](../robot-fabric-isaac/README.md). Na raiz, execute `.\run-mvp.ps1 -Mapa Empilhadeiras -SomentePlataforma`. Espere o log indicar que a cena está em Play. A pasta `runs` da sessão contém `platform.yaml`, `footprint.json`, `zenoh-endpoint.txt` e os logs do bridge e da odometria.
+
+A opção `-SomentePlataforma` inicia a cena, a odometria, o TF do LiDAR e o roteador Zenoh. O mapeamento e a entrega são iniciados pelo bringup principal. Para repetir a demonstração anterior com ArUco, abra o mesmo script sem a opção.
+
+| Interface | Sinal esperado |
+| --- | --- |
+| `/clock` | Tempo avança com o Isaac em Play. |
+| `/scan_front` | Varreduras do LiDAR no referencial `lidar_front`. |
+| `/wheel_states` | Velocidades simuladas das duas rodas. |
+| `/odom` e `/tf` | Odometria e transformação `odom → base_link` produzidas pelas juntas. |
+| `/tf_static` | Extrínseca `base_link → lidar_front` do cenário. |
+| `/cmd_vel` | Entrada de velocidade para o grafo de acionamento do iw_hub. |
+
+## Conectar o workspace ROS 2
+
+Carregue ROS 2 Jazzy, Nav2, SLAM Toolbox e o workspace neste terminal. Configure `ROS_DOMAIN_ID=41`, `RMW_IMPLEMENTATION=rmw_zenoh_cpp` e a sessão Zenoh para conectar ao endereço em `zenoh-endpoint.txt`. O override segue o formato `connect/endpoints=["tcp/127.0.0.1:PORTA"];scouting/multicast/enabled=false`. O roteador lançado pelo PowerShell escuta em loopback. O ambiente do Nav2 precisa alcançar esse loopback. Se estiver em WSL ou em outra máquina, comprove a descoberta dos tópicos antes de iniciar o bringup. Use um único Isaac em Play por sessão.
+
+1. Em Bash, execute `./scripts/robot.sh check CAMINHO/platform.yaml mapping` com a base parada. Confirme amostras de relógio, LiDAR, odometria e TF.
+2. Abra `./scripts/robot.sh session CAMINHO/platform.yaml mapping`. Habilite no console, teleopere com `m` e acompanhe o mapa. Ao parar, use `v` para salvar, por exemplo, `maps/fabrica/map`.
+3. Encerre o bringup de mapeamento com `q`. Para operar, use `./scripts/robot.sh session CAMINHO/platform.yaml operation maps/fabrica/map.yaml`. Informe a pose inicial no RViz antes de habilitar. Siga o [guia de estações](missions.md).
+4. Grave uma entrega nominal e repita com uma barreira na passagem, antes de o robô chegar a ela. Execute `python scripts/isaac_obstacle.py CAMINHO_DA_SESSAO block --ahead 3` a partir de um terminal com acesso à pasta da sessão. Use `reset_block` para remover a barreira. A escolha da posição precisa deixar livre uma rota alternativa no galpão.
+
+O PowerShell usa o mesmo supervisor Python. Em um terminal ROS nativo Windows com as dependências e o workspace carregados, execute `python scripts/session.py session CAMINHO/platform.yaml mapping` ou `python scripts/session.py session CAMINHO/platform.yaml operation CAMINHO/map.yaml`. Use um caminho acessível ao processo ROS para o perfil e mantenha `footprint.json` ao lado dele. Observe as [evidências pedidas em cada ensaio](validation.md).
+
+A câmera e as etiquetas ArUco permanecem no cenário original. Nesta integração, o cadastro de estações usa as poses localizadas em `map` e confirmadas pelo operador. Consulte os [tutoriais ROS 2 no Isaac Sim](https://docs.isaacsim.omniverse.nvidia.com/6.0.0/ros2_tutorials/ros2_landing_page.html) e a [referência do SLAM Toolbox](https://doi.org/10.21105/joss.02783).

@@ -13,6 +13,7 @@ from rclpy.callback_groups import ReentrantCallbackGroup
 from rclpy.executors import MultiThreadedExecutor
 from rclpy.node import Node
 from rclpy.parameter import Parameter
+from std_msgs.msg import String
 from std_srvs.srv import Trigger
 from robot_fabric_interfaces.action import Deliver
 from robot_fabric_interfaces.srv import RegisterStation
@@ -64,11 +65,12 @@ class FakeNav(Node):
 
 
 @pytest.fixture
-def system(tmp_path):
+def system(tmp_path, request):
     rclpy.init()
     nav = FakeNav()
     server = MissionServer(parameter_overrides=[Parameter('stations_file', value=str(tmp_path / 'stations.json')),
-                                                Parameter('response_timeout', value=2.0)])
+                                                Parameter('response_timeout', value=2.0),
+                                                Parameter('require_motion_gate', value=getattr(request, 'param', False))])
     client_node = Node('test_delivery_client')
     executor = MultiThreadedExecutor(num_threads=8)
     for node in (nav, server, client_node):
@@ -193,3 +195,27 @@ def test_unconfirmed_nav_termination_blocks_further_missions(system):
     assert server.uncertain
     assert not result(action.send_goal_async(Deliver.Goal(source='A', destination='B'))).accepted
     nav.mode = 'success'  # Release test double; does not clear the server interlock.
+
+
+@pytest.mark.parametrize('system', [True], indirect=True)
+def test_motion_loss_cancels_active_navigation_and_rejects_next_delivery(system):
+    server, nav, node, action = system
+    nav.mode = 'hold'
+    request = Deliver.Goal(source='A', destination='B')
+    assert not result(action.send_goal_async(request)).accepted
+
+    state = String(data='ready')
+    publisher = node.create_publisher(String, '/robot/motion_status', 1)
+    timer = node.create_timer(0.05, lambda: publisher.publish(state))
+    try:
+        wait_until(lambda: not server.motion_problem())
+        handle = result(action.send_goal_async(request))
+        assert handle.accepted
+        wait_until(lambda: len(nav.targets) == 1)
+        state = String(data='blocked: scan unavailable')
+        response = result(handle.get_result_async())
+        assert response.status == GoalStatus.STATUS_ABORTED
+        assert nav.cancellations == 1
+        assert not result(action.send_goal_async(request)).accepted
+    finally:
+        node.destroy_timer(timer)

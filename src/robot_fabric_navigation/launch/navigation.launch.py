@@ -3,11 +3,13 @@ import tempfile
 import yaml
 from ament_index_python.packages import get_package_share_directory as share
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, OpaqueFunction
+from launch.actions import DeclareLaunchArgument, EmitEvent, IncludeLaunchDescription, OpaqueFunction, RegisterEventHandler
+from launch.event_handlers import OnProcessExit, OnShutdown
+from launch.events import Shutdown
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
-from robot_fabric_description.platform import load_platform, merge
+from robot_fabric_description.platform import load_platform, load_runtime_profile, merge
 from robot_fabric_navigation.configuration import navigation_parameters
 
 
@@ -16,15 +18,46 @@ def setup(context):
     platform_name = LaunchConfiguration('platform').perform(context)
     if mode not in ('mapping', 'operation'):
         raise ValueError('mode must be mapping or operation')
-    platform = load_platform(Path(share('robot_fabric_description')) / 'platforms', platform_name)
+    profiles = Path(share('robot_fabric_description')) / 'platforms'
+    profile_path = LaunchConfiguration('profile').perform(context)
+    if platform_name == 'isaac_iw_hub' and not profile_path:
+        raise ValueError('Informe profile com o platform.yaml da sessão Isaac')
+    platform = (load_runtime_profile(profiles, profile_path) if profile_path
+                else load_platform(profiles, platform_name))
+    sim_time = platform.get('use_sim_time', True)
+    use_sim_time_arg = str(sim_time).lower()
     nav_share = Path(share('robot_fabric_navigation'))
     upstream = Path(share('nav2_bringup'))
     actions = []
+    parameters_dir = tempfile.TemporaryDirectory(prefix='robot-fabric-')
+    actions.append(RegisterEventHandler(OnShutdown(
+        on_shutdown=[OpaqueFunction(function=lambda _: parameters_dir.cleanup())])))
+    params = navigation_parameters(upstream / 'params/nav2_params.yaml',
+                                   nav_share / 'config/common.yaml', platform, sim_time)
+    scan_topic = platform['topics']['scan']
+    footprint = params['local_costmap']['local_costmap']['ros__parameters']['footprint']
+    monitor = params['collision_monitor']['ros__parameters']
+    monitor['FootprintApproach']['points'] = footprint
+    monitor['cmd_vel_in_topic'] = '/cmd_vel_smoothed'
+    smoother = params['velocity_smoother']['ros__parameters']
+    gate = Node(package='robot_fabric_navigation', executable='motion_gate',
+                        parameters=[{'use_sim_time': sim_time, 'require_map': mode == 'operation',
+                                     'command_sink': platform.get('command_sink', ''),
+                                     'scan_topic': scan_topic,
+                                     'max_forward': smoother['max_velocity'][0],
+                                     'max_reverse': -smoother['min_velocity'][0],
+                                     'max_yaw_rate': smoother['max_velocity'][2]}], output='screen')
+    actions.extend([
+        RegisterEventHandler(OnProcessExit(
+            target_action=gate, on_exit=[EmitEvent(event=Shutdown(reason='Motion gate stopped'))])),
+        gate,
+    ])
     if mode == 'mapping':
         slam_share = Path(share('slam_toolbox'))
         params = merge(yaml.safe_load((slam_share / 'config/mapper_params_online_async.yaml').read_text()),
                        yaml.safe_load((nav_share / 'config/slam.yaml').read_text()))
         params['slam_toolbox']['ros__parameters']['max_laser_range'] = platform['sensors']['scan']['max_range']
+        params['slam_toolbox']['ros__parameters']['scan_topic'] = scan_topic
         posegraph = LaunchConfiguration('posegraph').perform(context)
         if posegraph:
             prefix = Path(posegraph).expanduser().resolve()
@@ -32,39 +65,49 @@ def setup(context):
                 raise ValueError('posegraph requires a saved prefix with .posegraph and .data')
             params['slam_toolbox']['ros__parameters'].update(
                 map_file_name=str(prefix), map_start_at_dock=True)
-        with tempfile.NamedTemporaryFile(mode='w', suffix='.yaml', prefix='robot-fabric-slam-', delete=False) as f:
-            yaml.safe_dump(params, f)
-            slam_file = f.name
+        params['slam_toolbox']['ros__parameters']['use_sim_time'] = sim_time
+        slam_file = Path(parameters_dir.name) / 'slam.yaml'
+        slam_file.write_text(yaml.safe_dump(params))
+        actions.extend([
+            Node(package='nav2_velocity_smoother', executable='velocity_smoother',
+                 parameters=[smoother], remappings=[('cmd_vel', '/cmd_vel_teleop')], output='screen'),
+            Node(package='nav2_collision_monitor', executable='collision_monitor',
+                 parameters=[monitor], output='screen'),
+            Node(package='nav2_lifecycle_manager', executable='lifecycle_manager',
+                 name='lifecycle_manager_mapping_motion',
+                 parameters=[{'use_sim_time': sim_time, 'autostart': True,
+                              'node_names': ['velocity_smoother', 'collision_monitor']}], output='screen'),
+        ])
         # Use upstream lifecycle transitions instead of leaving the SLAM node inactive.
         actions.append(IncludeLaunchDescription(
             PythonLaunchDescriptionSource(str(slam_share / 'launch/online_async_launch.py')),
-            launch_arguments={'slam_params_file': slam_file, 'use_sim_time': 'true',
+            launch_arguments={'slam_params_file': str(slam_file), 'use_sim_time': use_sim_time_arg,
                               'autostart': 'true', 'use_lifecycle_manager': 'false'}.items()))
     else:
         map_file = Path(LaunchConfiguration('map').perform(context)).expanduser()
         if not map_file.is_file():
             raise ValueError('operation requires map:=/absolute/path/map.yaml')
-        params = navigation_parameters(upstream / 'params/nav2_params.yaml',
-                                       nav_share / 'config/common.yaml', platform)
-        # Keep generated files alive for respawn; they live outside repository source.
-        with tempfile.NamedTemporaryFile(mode='w', suffix='.yaml', prefix='robot-fabric-', delete=False) as f:
-            yaml.safe_dump(params, f)
-            params_file = f.name
+        params['bt_navigator']['ros__parameters']['default_nav_to_pose_bt_xml'] = str(
+            nav_share / 'config/replan.xml')
+        params_file = Path(parameters_dir.name) / 'nav2.yaml'
+        params_file.write_text(yaml.safe_dump(params))
         actions.append(IncludeLaunchDescription(
             PythonLaunchDescriptionSource(str(upstream / 'launch/bringup_launch.py')),
-            launch_arguments={'map': str(map_file.resolve()), 'params_file': params_file,
-                              'use_sim_time': 'true', 'autostart': 'true', 'slam': 'false',
+            launch_arguments={'map': str(map_file.resolve()), 'params_file': str(params_file),
+                              'use_sim_time': use_sim_time_arg, 'autostart': 'true', 'slam': 'false',
                               'use_composition': 'False'}.items()))
     if LaunchConfiguration('rviz').perform(context).lower() == 'true':
         actions.append(Node(package='rviz2', executable='rviz2',
                             arguments=['-d', str(nav_share / 'rviz/robot_fabric.rviz')],
-                            parameters=[{'use_sim_time': True}], output='screen'))
+                            remappings=[('/scan', scan_topic)],
+                            parameters=[{'use_sim_time': sim_time}], output='screen'))
     return actions
 
 
 def generate_launch_description():
     return LaunchDescription([
         DeclareLaunchArgument('mode', default_value='mapping'),
+        DeclareLaunchArgument('profile', default_value=''),
         DeclareLaunchArgument('platform', default_value='carter_reference'),
         DeclareLaunchArgument('map', default_value=''),
         DeclareLaunchArgument('posegraph', default_value=''),

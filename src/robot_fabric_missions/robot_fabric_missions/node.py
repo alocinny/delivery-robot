@@ -41,6 +41,8 @@ class MissionServer(Node):
         self.declare_parameter('navigation_timeout', 300.0)
         self.declare_parameter('confirmation_timeout', 300.0)
         self.declare_parameter('response_timeout', 10.0)
+        self.require_motion = self.declare_parameter('require_motion_gate', False).value
+        self.motion_status, self.motion_at = 'sem diagnóstico da base', 0.0
         for name in ('navigation_timeout', 'confirmation_timeout', 'response_timeout'):
             value = float(self.get_parameter(name).value)
             if not math.isfinite(value) or value <= 0:
@@ -56,6 +58,10 @@ class MissionServer(Node):
         self.pending_send = None
         self.group = ReentrantCallbackGroup()
         self.nav = ActionClient(self, NavigateToPose, 'navigate_to_pose', callback_group=self.group)
+        if self.require_motion:
+            self.inhibit = self.create_client(Trigger, '/robot/inhibit_motion', callback_group=self.group)
+            self.create_subscription(String, '/robot/motion_status', self.receive_motion_status, 1,
+                                     callback_group=self.group)
         self.status = self.create_publisher(String, 'delivery/status', 10)
         self.create_service(RegisterStation, 'stations/register', self.register, callback_group=self.group)
         self.create_service(ListStations, 'stations/list', self.list_stations, callback_group=self.group)
@@ -64,6 +70,18 @@ class MissionServer(Node):
         self.server = ActionServer(self, Deliver, 'deliver', execute_callback=self.execute,
                                    goal_callback=self.accept, cancel_callback=self.cancel,
                                    callback_group=self.group)
+
+    def receive_motion_status(self, message):
+        with self.lock:
+            self.motion_status, self.motion_at = message.data, time.monotonic()
+
+    def motion_problem(self):
+        with self.lock:
+            if not self.require_motion:
+                return ''
+            if time.monotonic() - self.motion_at > 0.5:
+                return 'Sem diagnóstico recente da base'
+            return '' if self.motion_status == 'ready' else self.motion_status
 
     def register(self, req, response):
         try:
@@ -77,6 +95,8 @@ class MissionServer(Node):
                 raise ValueError('Quaternion must be normalized')
             station = Station(req.name, p.x, p.y, 2*math.atan2(q.z, q.w), req.pose.header.frame_id)
             with self.lock:
+                if self.busy:
+                    raise ValueError('Encerre a entrega antes de editar uma estação')
                 self.store.register(station)
             response.success, response.message = True, 'Station persisted'
         except (ValueError, OSError) as exc:
@@ -92,7 +112,7 @@ class MissionServer(Node):
 
     def accept(self, request):
         with self.lock:
-            if self.busy or self.uncertain or not self.nav.server_is_ready():
+            if self.busy or self.uncertain or self.motion_problem() or not self.nav.server_is_ready():
                 return GoalResponse.REJECT
             try:
                 self.mission = Mission(*self.store.route(request.source, request.destination))
@@ -102,7 +122,10 @@ class MissionServer(Node):
             return GoalResponse.ACCEPT
 
     def cancel(self, handle):
-        return CancelResponse.ACCEPT
+        with self.lock:
+            if not self.busy or self.mission.state == State.SUCCEEDED:
+                return CancelResponse.REJECT
+            return CancelResponse.ACCEPT
 
     def confirm_pickup(self, req, response):
         return self.confirm(State.WAIT_PICKUP, response)
@@ -136,6 +159,10 @@ class MissionServer(Node):
                 raise RuntimeError('ROS shutdown')
             if handle is not None and handle.is_cancel_requested:
                 raise Canceled()
+            if handle is not None:
+                problem = self.motion_problem()
+                if problem:
+                    raise RuntimeError(f'Movimento interrompido: {problem}')
             if time.monotonic() >= deadline:
                 raise TimeoutError('ROS action response timed out')
         return future.result()
@@ -158,6 +185,9 @@ class MissionServer(Node):
         self.nav_goal = self.nav_result = None
 
     def navigate(self, handle):
+        problem = self.motion_problem()
+        if problem:
+            raise RuntimeError(f'Movimento bloqueado: {problem}')
         target = self.mission.target
         goal = NavigateToPose.Goal(pose=pose_for(target, self.get_clock().now().to_msg()))
         def feedback(msg):
@@ -175,7 +205,8 @@ class MissionServer(Node):
         response = self.wait_future(self.nav_result, float(self.get_parameter('navigation_timeout').value), handle)
         self.nav_goal = self.nav_result = None
         if response.status != GoalStatus.STATUS_SUCCEEDED:
-            raise RuntimeError(f'Nav2 failed with status {response.status}')
+            detail = getattr(response.result, 'error_msg', '')
+            raise RuntimeError(f'Nav2 encerrou com estado {response.status}. {detail}'.strip())
 
     def execute(self, handle):
         result = Deliver.Result()
@@ -193,6 +224,9 @@ class MissionServer(Node):
                 while not self.confirmed.wait(0.05):
                     if handle.is_cancel_requested:
                         raise Canceled()
+                    problem = self.motion_problem()
+                    if problem:
+                        raise RuntimeError(f'Entrega interrompida: {problem}')
                     if time.monotonic() >= deadline or not rclpy.ok():
                         raise TimeoutError('Load confirmation timed out or ROS stopped')
                 if handle.is_cancel_requested:
@@ -200,7 +234,7 @@ class MissionServer(Node):
                 with self.lock:
                     self.mission.confirm()
             handle.succeed()
-            result.success, result.message = True, 'Delivery logically confirmed'
+            result.success, result.message = True, 'Entrega confirmada pelo operador'
         except Exception as exc:
             canceled = isinstance(exc, Canceled)
             try:
@@ -209,14 +243,19 @@ class MissionServer(Node):
                 # Do not permit another mission while an old goal may still move the robot.
                 with self.lock:
                     self.uncertain = True
+                if self.require_motion:
+                    self.inhibit.call_async(Trigger.Request())
                 self.get_logger().error(f'Nav2 termination not confirmed: {stop_error}; restart after checking robot')
             with self.lock:
-                self.mission.finish(State.CANCELED if canceled else State.FAILED)
-            if canceled:
+                self.mission.finish(State.CANCELED if canceled and not self.uncertain else State.FAILED)
+            if canceled and not self.uncertain:
                 handle.canceled()
             else:
                 handle.abort()
-            result.success, result.message = False, str(exc) or 'Canceled'
+            detail = str(exc) or 'Entrega cancelada'
+            if self.uncertain:
+                detail += '. Término da navegação sem confirmação. Bloqueie o movimento e verifique a base.'
+            result.success, result.message = False, detail
         finally:
             self.report(handle)
             with self.lock:

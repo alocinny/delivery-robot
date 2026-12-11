@@ -149,6 +149,19 @@ inverse=matrix().GetInverse()
 corners=[inverse.Transform(Gf.Vec3d(x,y,origin[2])) for x in
          (world_range.GetMin()[0],world_range.GetMax()[0]) for y in
          (world_range.GetMin()[1],world_range.GetMax()[1])]
+if os.environ.get("FACTORY_PLATFORM_ONLY") == "1":
+    # Express the projected bounding rectangle in the same axes as wheel odometry.
+    metres = UsdGeom.GetStageMetersPerUnit(stage)
+    x_min = min(point[0] for point in corners) * metres
+    x_max = max(point[0] for point in corners) * metres
+    y_min = min(point[1] for point in corners) * metres
+    y_max = max(point[1] for point in corners) * metres
+    footprint = [[x_min, y_min], [x_max, y_min], [x_max, y_max], [x_min, y_max]]
+    pending = run / "footprint.tmp"
+    pending.write_text(json.dumps(footprint))
+    pending.replace(run / "footprint.json")
+    (run / "platform.yaml").write_text("backend: sitl\nplatform: isaac_iw_hub\nfootprint_file: footprint.json\n")
+
 def clearance(pose):
     points=[pose.Transform(v) for v in corners]
     axes=[(1.,0.),(0.,1.)]

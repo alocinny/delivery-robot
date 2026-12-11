@@ -1,47 +1,23 @@
 # Delivery Robot
 
-Quando um setor precisa de uma peça que está em outro, alguém tem de parar o que está fazendo para buscá-la. O Delivery Robot assume esse trajeto em um galpão simulado no Isaac Sim. O iw_hub mapeia os corredores com o LiDAR, a câmera ajuda a identificar as estações e o operador pede a entrega pelo nome de cada setor.
+Quando uma peça precisa sair do recebimento e chegar à montagem, alguém tem de interromper o trabalho para buscá-la. O Delivery Robot estuda como uma base móvel pode assumir esse trajeto. O operador escolhe as estações, coloca a carga quando o robô chega à coleta e confirma a retirada no destino.
 
-## Nós do MVP
+A aplicação usa ROS 2 Jazzy. O SLAM Toolbox constrói o mapa a partir do LiDAR e da odometria. Em operação, o AMCL estima a pose no mapa e o Nav2 atualiza o plano conforme detecta obstáculos. A mesma aplicação recebe dados do Isaac Sim, do Gazebo ou do driver da base física.
 
-```mermaid
-flowchart LR
-    Isaac["Isaac Sim · iw_hub e ROS 2 Bridge"]
-    Odom["wheel_odometry"]
-    Slam["slam_toolbox"]
-    Frames["chassis_lidar_front"]
-    Nav["factory_navigation"]
-    Rviz["rviz2"]
+O comando `./scripts/robot.sh session PERFIL.yaml mapping` é o mesmo para a simulação e a base física. Para operar com um mapa salvo, use `./scripts/robot.sh session PERFIL.yaml operation MAPA.yaml`. O perfil seleciona o relógio, o LiDAR, a geometria e os limites de movimento.
 
-    Isaac -->|/wheel_states| Odom
-    Isaac -->|/scan_front e /clock| Slam
-    Isaac -->|/scan_front| Nav
-    Odom -->|/tf| Slam
-    Odom -->|/odom e /tf| Nav
-    Frames -->|/tf_static| Slam
-    Frames -->|/tf_static| Nav
-    Slam -->|/map e /tf| Nav
-    Slam -->|/map| Rviz
-    Rviz -->|/clicked_point| Nav
-    Nav -->|/plan e /trail| Rviz
-    Nav -->|/cmd_vel| Isaac
-```
+## Validação no Isaac Sim
 
-O nó `factory_navigation` roda no mesmo processo que lê os comandos do operador. Ele recebe o mapa do SLAM Toolbox, consulta as leituras do LiDAR e envia as velocidades para o iw_hub. O RViz mostra o mapa e o trajeto e permite escolher pontos com **Publish Point**.
+Use o iw_hub e o galpão do projeto como referência. No Windows, abra a cena em modo plataforma com `.\run-mvp.ps1 -Mapa Empilhadeiras -SomentePlataforma`. O Isaac publica as leituras do LiDAR dianteiro e o relógio. A odometria é calculada com as velocidades medidas nas juntas. A sessão registra a geometria do modelo em `footprint.json`.
 
-## Como executar
+No ambiente ROS 2 Jazzy com Nav2 e acesso à sessão do Isaac, compile com `./scripts/robot.sh build` e siga o [guia de integração](docs/isaac_sim.md). Ele cobre mapeamento, operação com mapa salvo e um ensaio de replanejamento com a barreira do cenário.
 
-No Windows, o launcher usa o Pixi em `%LOCALAPPDATA%\pixi\bin\pixi.exe` e o manifesto ROS 2 Jazzy em `C:\IsaacSim-ros_workspaces\jazzy_ws\pixi.toml`. O ambiente Pixi deve definir `isaac_sim_package_path` com o caminho do Isaac Sim. O galpão de empilhadeiras vem do catálogo da NVIDIA.
+A [demonstração original](robot-fabric-isaac/README.md) continua executável pelo PowerShell no Windows. O Gazebo é uma opção adicional para inspecionar o contrato ROS em Linux.
 
-Abra o PowerShell na raiz do repositório e rode o comando abaixo. A opção `-TestarBloqueio` coloca uma barreira durante o transporte para o robô recalcular a rota quando houver outra passagem.
+## Base física
 
-```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\run-mvp.ps1" -Mapa Empilhadeiras -TestarBloqueio
-```
+O perfil de referência é uma base diferencial com LiDAR 2D, odometria e interface de velocidade exposta pelo fabricante. Confira esses requisitos antes de escolher o robô. A validação física começa pelo driver, pela calibração e pelo teste de bancada. [Escolha e integração da plataforma](docs/platforms.md)
 
-1. No terminal do MVP, digite `automatico` para começar o levantamento. Acompanhe o mapa no RViz.
-2. Passe perto das placas ArUco que identificam os setores. Use **Publish Point** para marcar a área de parada no mapa e digite, por exemplo, `cadastrar 7 clique Recebimento`, usando o ID da placa vista pela câmera.
-3. Cadastre pelo menos duas áreas e digite `finalizar`. Se você cadastrou Recebimento e Montagem, digite `entregar Recebimento > Montagem`.
-4. Digite `carregado` após colocar a peça na origem e `recebido` após retirá-la no destino. Digite `sair` para encerrar.
-
-O [guia do MVP](robot-fabric-isaac/README.md) detalha o levantamento e a entrega. A [arquitetura dos pacotes ROS 2](docs/architecture.md) descreve o fluxo com Nav2 que fica em `src/`.
+- [Arquitetura e interfaces ROS](docs/architecture.md)
+- [Operação e estações](docs/missions.md)
+- [Ambiente, build e testes](docs/versions.md)

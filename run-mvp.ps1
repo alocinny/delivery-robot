@@ -1,7 +1,8 @@
 param(
     [string]$Mapa = 'Industrial',
     [switch]$TestarBloqueio,
-    [string]$PosicaoInicial
+    [string]$PosicaoInicial,
+    [switch]$SomentePlataforma
 )
 
 $ErrorActionPreference = 'Stop'

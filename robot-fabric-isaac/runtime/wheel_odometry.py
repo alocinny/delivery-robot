@@ -16,6 +16,7 @@ class WheelOdometry(Node):
     def __init__(self):
         super().__init__("wheel_odometry")
         self.calibration = Path(os.environ["FACTORY_RUN"]) / "wheel-calibration.json"
+        self.base_frame = "base_link" if os.environ.get("FACTORY_PLATFORM_ONLY") == "1" else "chassis"
         self.geometry = None
         self.previous = None
         self.x = self.y = self.yaw = 0.
@@ -49,7 +50,7 @@ class WheelOdometry(Node):
         odom = Odometry()
         odom.header.stamp = stamp
         odom.header.frame_id = "odom"
-        odom.child_frame_id = "chassis"
+        odom.child_frame_id = self.base_frame
         pose = odom.pose.pose
         pose.position.x,pose.position.y = self.x,self.y
         pose.orientation.z,pose.orientation.w = math.sin(self.yaw/2),math.cos(self.yaw/2)

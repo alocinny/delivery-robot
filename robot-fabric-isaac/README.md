@@ -1,5 +1,7 @@
 # Entregas com o iw_hub no Isaac Sim
 
+Este roteiro documenta a demonstração acadêmica com o iw_hub. O [guia de validação no Isaac](../docs/isaac_sim.md) usa este cenário com o bringup ROS 2 e o Nav2 por meio da opção `-SomentePlataforma`.
+
 Cada sessão começa com um mapa vazio. O iw_hub percorre o galpão, o LiDAR ajuda a desenhar os corredores e a câmera voltada para o piso lê as placas ArUco. A placa identifica o setor. Quem faz o levantamento escolhe onde o robô deve parar e dá um nome ao local.
 
 ## Abrir a simulação
