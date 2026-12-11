@@ -9,7 +9,7 @@ Use o console aberto pela sessão ou execute `./scripts/robot.sh operator` em um
 | `a` | Inicia uma rodada autônoma de exploração durante o mapeamento. Requer primeiro mapa e movimento habilitado. |
 | `p` | Interrompe a exploração e solicita o cancelamento da meta ativa. |
 | `m` | Solicita o fim da exploração e abre o teclado. A teleoperação assume após o término confirmado da meta. Ctrl+C volta ao menu. |
-| `v` | Salva o mapa e o grafo do mapeamento em um prefixo novo. |
+| `v` | Salva a grade de ocupação e tenta exportar o grafo do SLAM em um prefixo novo. |
 | `l` | Mostra os números, nomes e posições das estações. |
 | `g` | Grava a pose atual da base parada como estação. |
 | `d` | Seleciona a origem e o destino por número e pede confirmação. |
@@ -19,7 +19,7 @@ Use o console aberto pela sessão ou execute `./scripts/robot.sh operator` em um
 
 ## Cadastro
 
-As estações são cadastradas no modo `operation`, com um mapa salvo. No modo `mapping`, use `v` para salvar em um prefixo como `maps/fabrica/map` e `q` para sair. O arquivo a carregar na operação será `maps/fabrica/map.yaml`. [Comandos de operação no Windows](isaac_sim.md)
+As estações são cadastradas no modo `operation`, com um mapa salvo. No modo `mapping`, use `v` para salvar em um prefixo como `maps/fabrica/map` e `q` para sair. O arquivo a carregar na operação será `maps/fabrica/map.yaml`. O YAML e o PGM precisam ficar juntos. Os arquivos `.posegraph` e `.data` permitem retomar o mapeamento. Se houver um aviso apenas sobre o grafo, o mapa de ocupação continua disponível para operação. [Comandos de operação no Windows](isaac_sim.md)
 
 Carregue o mapa e indique no RViz a pose inicial aproximada. Antes de habilitar, confira o alinhamento do LiDAR com o mapa. Posicione a base no ponto de parada, com a orientação da estação. Durante o cadastro simulado, use **2D Goal Pose** para deslocamentos supervisionados. Na base física, use o modo de posicionamento do fabricante ou uma meta supervisionada com a cadeia de movimento ativa. Use metas diretas no RViz durante o comissionamento, antes de executar entregas.
 

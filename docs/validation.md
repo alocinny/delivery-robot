@@ -8,7 +8,7 @@ Grave os tópicos em um terminal no mesmo domínio com `./scripts/robot.sh recor
 
 | Ensaio | Procedimento | Critério observável |
 | --- | --- | --- |
-| I1 · Mapeamento autônomo | No Isaac, aguardar o mapa inicial, habilitar com `e` e iniciar com `a`. Repetir para testar `p`, aguardar o cancelamento e assumir com `m`. Salvar a revisão com `v`. | Nav2 recebe metas sucessivas em piso conhecido e o SLAM amplia a área mapeada. Ao parar, o robô cancela a meta e fica disponível para o teclado. O mapa salvo inclui YAML, imagem, grafo e dados. |
+| I1 · Mapeamento autônomo | No Isaac, aguardar o mapa inicial, habilitar com `e` e iniciar com `a`. Repetir para testar `p`, aguardar o cancelamento e assumir com `m`. Salvar a revisão com `v`. | Nav2 recebe metas sucessivas em piso conhecido e o SLAM amplia a área mapeada. Ao parar, o robô cancela a meta e fica disponível para o teclado. A exportação gera YAML e imagem para operação. Para validar a retomada do SLAM, confirme também a geração de `.posegraph` e `.data`. |
 | I2 · Entrega nominal | Executar uma entrega entre duas estações. | O robô chega às duas poses. Sai da coleta depois de `c` e só conclui depois de `r`. |
 | I3 · Alternativa de rota | Introduzir barreira por meio seguro em um corredor simulado com outra passagem. | Os caminhos antes e depois diferem. O robô segue por uma passagem livre sem contato. |
 | I4 · Bloqueio e cancelamento | Bloquear toda a passagem em simulação e repetir o cenário usando `x` durante o trajeto. | O console informa falha ou cancelamento. A velocidade final retorna a zero e o pedido permanece sem confirmação de entrega. |

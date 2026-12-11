@@ -200,7 +200,10 @@ class Operator(Node):
     def save_map(self):
         prefix = input('Prefixo para salvar o mapa, sem extensão: ').strip()
         if prefix and self.motion(False):
-            self.exploration(False)
+            try:
+                self.exploration(False)
+            except RuntimeError as error:
+                print(f'Movimento bloqueado. Exportando o último mapa disponível ({error}).')
             script = Path(__file__).with_name('save_map.py')
             subprocess.run([sys.executable, str(script), prefix, '--use-sim-time',
                             'false' if self.mapping_clock == 'hardware' else 'true'], check=True)
