@@ -19,6 +19,8 @@ Use o console aberto pela sessão ou execute `./scripts/robot.sh operator` em um
 
 ## Cadastro
 
+As estações são cadastradas no modo `operation`, com um mapa salvo. No modo `mapping`, use `v` para salvar em um prefixo como `maps/fabrica/map` e `q` para sair. O arquivo a carregar na operação será `maps/fabrica/map.yaml`. [Comandos de operação no Windows](isaac_sim.md)
+
 Carregue o mapa e indique no RViz a pose inicial aproximada. Antes de habilitar, confira o alinhamento do LiDAR com o mapa. Posicione a base no ponto de parada, com a orientação da estação. Durante o cadastro simulado, use **2D Goal Pose** para deslocamentos supervisionados. Na base física, use o modo de posicionamento do fabricante ou uma meta supervisionada com a cadeia de movimento ativa. Use metas diretas no RViz durante o comissionamento, antes de executar entregas.
 
 Com a base parada e localizada, use `g`. Use nomes de até 64 caracteres com letras ASCII, números, hífen ou sublinhado. Exemplos incluem `Recebimento` e `Montagem_1`. Após o cadastro, use `l` e confira as posições.

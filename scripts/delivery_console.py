@@ -207,18 +207,22 @@ class Operator(Node):
 
     def run(self):
         print('Delivery Robot')
-        print('l estações  |  g gravar pose  |  e habilitar  |  b bloquear  |  s diagnóstico')
-        print('d entregar  |  c carga colocada  |  r carga retirada  |  x cancelar  |  q sair')
-        commands = {
-            'l': self.list_stations, 'g': self.capture, 'e': lambda: self.motion(True),
-            'b': self.block, 's': self.report_status, 'd': self.deliver,
-            'c': lambda: print(self.service(self.pickup, Trigger.Request()).message),
-            'r': lambda: print(self.service(self.dropoff, Trigger.Request()).message), 'x': self.cancel,
-        }
+        print('e habilitar  |  b bloquear  |  s diagnóstico  |  q sair')
+        commands = {'e': lambda: self.motion(True), 'b': self.block, 's': self.report_status}
         if self.mapping_clock:
+            print('Modo mapeamento. Salve o mapa e abra o modo operation para cadastrar estações.')
             print('a explorar  |  p parar exploração  |  m teleoperação  |  v salvar mapa')
             commands.update({'a': lambda: self.exploration(True), 'p': lambda: self.exploration(False),
                              'm': self.teleop, 'v': self.save_map})
+        else:
+            print('Modo operação. Informe a pose inicial no RViz antes de cadastrar.')
+            print('l estações  |  g gravar pose  |  d entregar  |  c carga colocada  |  r carga retirada  |  x cancelar')
+            commands.update({
+                'l': self.list_stations, 'g': self.capture, 'd': self.deliver,
+                'c': lambda: print(self.service(self.pickup, Trigger.Request()).message),
+                'r': lambda: print(self.service(self.dropoff, Trigger.Request()).message),
+                'x': self.cancel,
+            })
         while True:
             self.update()
             print('> ', end='', flush=True)
@@ -233,6 +237,8 @@ class Operator(Node):
                     commands[command]()
                 except (RuntimeError, ValueError, TransformException, subprocess.SubprocessError) as error:
                     print(error)
+            elif self.mapping_clock and command in {'l', 'g', 'd', 'c', 'r', 'x'}:
+                print('Disponível no modo operation. Use v para salvar o mapa e q para sair.')
             elif command:
                 print('Comando desconhecido.')
 

@@ -7,6 +7,7 @@ from pathlib import Path
 import signal
 import subprocess
 import sys
+from time import monotonic
 
 import yaml
 
@@ -44,6 +45,48 @@ def stop_launch(launch):
     if launch.poll() is None:
         os.killpg(launch.pid, signal.SIGKILL)
         launch.wait()
+
+
+def verify_mapping_install():
+    from ament_index_python.packages import get_package_prefix, get_package_share_directory
+
+    package = 'robot_fabric_navigation'
+    launch = Path(get_package_share_directory(package)) / 'launch/navigation.launch.py'
+    executable = Path(get_package_prefix(package)) / 'lib' / package / 'frontier_explorer'
+    if os.name == 'nt':
+        executable = executable.with_suffix('.exe')
+    if (not executable.is_file() or not launch.is_file() or
+            'frontier_explorer' not in launch.read_text(encoding='utf-8')):
+        raise RuntimeError(
+            f'O workspace ROS ativo em {executable.parents[2]} não tem o explorador instalado. '
+            'Atualize a branch, recompile com -CompilarRos no Windows ou robot.sh build no Linux '
+            'e abra outra sessão de mapeamento.'
+        )
+
+
+def wait_for_console_service(launch, mode, timeout=20.0):
+    import rclpy
+    from rclpy.context import Context
+    from rclpy.signals import SignalHandlerOptions
+    from std_srvs.srv import Trigger
+    from robot_fabric_interfaces.srv import ListStations
+
+    service, name = ((Trigger, '/exploration/start') if mode == 'mapping'
+                     else (ListStations, '/stations/list'))
+    context = Context()
+    rclpy.init(args=[], context=context, signal_handler_options=SignalHandlerOptions.NO)
+    node = rclpy.create_node('delivery_session_probe', context=context)
+    try:
+        client = node.create_client(service, name)
+        deadline = monotonic() + timeout
+        while launch.poll() is None and monotonic() < deadline:
+            if client.wait_for_service(timeout_sec=0.25):
+                return True
+        return False
+    finally:
+        node.destroy_node()
+        context.try_shutdown()
+
 
 
 def main():
@@ -89,6 +132,11 @@ def main():
         launch_command.append(f'posegraph:={args.posegraph.resolve()}')
     if args.no_rviz:
         launch_command.append('rviz:=false')
+    if args.mode == 'mapping':
+        try:
+            verify_mapping_install()
+        except (RuntimeError, LookupError, OSError) as error:
+            parser.error(str(error))
     if args.command == 'bringup':
         return subprocess.call(launch_command)
     return run_session(args.mode, sim_clock, launch_command)
@@ -110,6 +158,12 @@ def run_session(mode, sim_clock, launch_command):
         operator = None
         previous = None
         try:
+            if not wait_for_console_service(launch, mode):
+                name = '/exploration/start' if mode == 'mapping' else '/stations/list'
+                print(f'O serviço {name} não ficou disponível. '
+                      f'Consulte {logfile} para ver qual nó falhou durante o bringup.',
+                      file=sys.stderr, flush=True)
+                return 1
             operator = subprocess.Popen(console)
             # Ctrl+C is handled by the console or teleop in the foreground group.
             previous = signal.signal(signal.SIGINT, lambda *_: None)

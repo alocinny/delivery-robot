@@ -10,6 +10,8 @@ Abra a cena e o console de mapeamento no mesmo terminal com `.\run-mvp.ps1 -Mapa
 
 Para usar o mesmo mapa numa missão, abra `.\run-mvp.ps1 -Mapa Empilhadeiras -ModoRos operation -MapaRos .\maps\fabrica\map.yaml`. Coloque a pose inicial no RViz antes de habilitar e siga o [guia de estações](missions.md).
 
+Se aparecer `Serviço indisponível: /exploration/start`, encerre a sessão, confirme que o checkout contém `frontier_explorer` e recompile com `.\run-mvp.ps1 -CompilarRos`. O console é executado do checkout e o ROS carrega o launch e o executável da pasta `install`. Após atualizar a branch, recompile para colocar os dois no mesmo estado. Se o serviço ainda estiver ausente, abra o arquivo `.runtime/sessions/*-mapping.log` indicado no terminal e procure pelo primeiro erro do `frontier_explorer`.
+
 Se o launcher listar pacotes ausentes, complete as dependências do Nav2 e do SLAM Toolbox no ambiente Jazzy que o Pixi está usando. [Instalação nativa ROS 2 no Isaac Sim](https://docs.isaacsim.omniverse.nvidia.com/6.1.0/installation/install_ros.html)
 
 ## Abrir somente a cena
