@@ -160,7 +160,9 @@ if os.environ.get("FACTORY_PLATFORM_ONLY") == "1":
     pending = run / "footprint.tmp"
     pending.write_text(json.dumps(footprint))
     pending.replace(run / "footprint.json")
-    (run / "platform.yaml").write_text("backend: sitl\nplatform: isaac_iw_hub\nfootprint_file: footprint.json\n")
+    profile = run / "platform.tmp"
+    profile.write_text("backend: sitl\nplatform: isaac_iw_hub\nfootprint_file: footprint.json\n")
+    profile.replace(run / "platform.yaml")
 
 def clearance(pose):
     points=[pose.Transform(v) for v in corners]

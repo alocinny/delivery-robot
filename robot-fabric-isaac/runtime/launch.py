@@ -1,6 +1,7 @@
 import json
 import os
 from pathlib import Path
+import signal
 import socket
 import subprocess
 import sys
@@ -10,6 +11,8 @@ root = Path(__file__).resolve().parents[1]
 run = Path(os.environ["FACTORY_RUN"])
 os.environ["ROS_LOG_DIR"] = str(run / "ros")
 os.environ["ROS_DOMAIN_ID"] = "41"
+os.environ["RMW_IMPLEMENTATION"] = "rmw_zenoh_cpp"
+ros_mode = os.environ.get("FACTORY_ROS_MODE")
 platform_only = os.environ.get("FACTORY_PLATFORM_ONLY") == "1"
 processes = []
 def start(name,args,env=None):
@@ -18,7 +21,38 @@ def start(name,args,env=None):
         p=subprocess.Popen(args,env=env,stdout=log,stderr=subprocess.STDOUT,creationflags=subprocess.CREATE_NO_WINDOW)
     processes.append((name,p))
     return p
+def delivery_environment():
+    setup = root.parent / "install/local_setup.bat"
+    environment = os.environ.copy()
+    environment["FACTORY_ROS_SETUP"] = str(setup)
+    # The Pixi interpreter stays active. This batch file adds the repository overlay.
+    result = subprocess.run(
+        [os.environ.get("COMSPEC", "cmd.exe"), "/d", "/c",
+         'call "%FACTORY_ROS_SETUP%" >nul && set'],
+        env=environment, capture_output=True, text=True, errors="replace", check=True,
+    )
+    environment.update(line.split("=", 1) for line in result.stdout.splitlines()
+                       if "=" in line and not line.startswith("="))
+    probe = """from ament_index_python.packages import get_packages_with_prefixes
+required = {'robot_fabric_bringup', 'robot_fabric_interfaces', 'robot_fabric_missions',
+            'slam_toolbox', 'nav2_bringup', 'nav2_mppi_controller', 'nav2_collision_monitor',
+            'nav2_velocity_smoother', 'teleop_twist_keyboard', 'rviz2'}
+missing = sorted(required - get_packages_with_prefixes().keys())
+if missing:
+    raise SystemExit("Pacotes ROS indisponíveis no Pixi/overlay: " + ", ".join(missing))
+"""
+    subprocess.run([sys.executable, "-c", probe], env=environment, check=True)
+    return environment
+
+
+def assure_running():
+    for name, process in processes:
+        if process.poll() is not None:
+            raise RuntimeError(f"{name} terminou ({process.returncode}). Consulte {run}/{name}.log")
+
+
 try:
+    delivery_env = delivery_environment() if ros_mode else None
     # Each restart has its own simulated clock. Keep all discovery and traffic
     # for this run on a private loopback router, including Isaac's native bridge.
     with socket.socket() as probe:
@@ -65,11 +99,33 @@ try:
     native["DEMO_ROS_DLL"] = str(Path(sys.prefix)/"Library/bin")
     native["AMENT_PREFIX_PATH"] = os.environ.get("AMENT_PREFIX_PATH",str(Path(sys.prefix)/"Library"))
     start("isaac",[str(kit/"python.bat"),str(root/"runtime/scene.py")],native)
+    if ros_mode:
+        profile = run / "platform.yaml"
+        deadline = time.monotonic() + 120
+        while not profile.is_file():
+            assure_running()
+            if time.monotonic() >= deadline:
+                raise RuntimeError(f"Isaac não gerou {profile}. Consulte {run}/isaac.log")
+            time.sleep(.25)
+        delivery_env["ZENOH_CONFIG_OVERRIDE"] = os.environ["ZENOH_CONFIG_OVERRIDE"]
+        command = [sys.executable, "-u", str(root.parent / "scripts/session.py"),
+                   "session", str(profile), ros_mode]
+        if ros_mode == "operation":
+            command.append(os.environ["FACTORY_ROS_MAP"])
+        session = subprocess.Popen(command, env=delivery_env, cwd=root.parent)
+        previous = signal.signal(signal.SIGINT, lambda *_: None)
+        try:
+            while session.poll() is None:
+                assure_running()
+                time.sleep(.25)
+            sys.exit(session.returncode)
+        finally:
+            signal.signal(signal.SIGINT, previous)
+            if session.poll() is None:
+                subprocess.run(["taskkill", "/PID", str(session.pid), "/T", "/F"], capture_output=True)
     if platform_only:
         while True:
-            for name, process in processes:
-                if process.poll() is not None:
-                    raise RuntimeError(f"{name} terminou ({process.returncode}). Consulte {run}/{name}.log")
+            assure_running()
             time.sleep(.5)
     mission=subprocess.Popen([sys.executable,"-u",str(root/"ros2_ws/src/factory_missions/mission_manager.py"),"--ros-args","-p","use_sim_time:=true"])
     processes.append(("missao",mission))

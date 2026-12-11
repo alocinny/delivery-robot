@@ -2,7 +2,17 @@
 
 O Isaac Sim carrega o robô local e o galpão escolhido para o ensaio. O LiDAR dianteiro mede o ambiente. A odometria integra as velocidades das rodas lidas das juntas simuladas. No modo de integração, a cena fornece o relógio, recebe velocidades e registra o contorno do robô projetado no plano do chassi. O SLAM, o Nav2 e a aplicação de entregas rodam no workspace ROS 2.
 
-## Abrir a cena
+## Windows nativo com Pixi
+
+Abra o PowerShell na raiz do repositório. Na primeira execução, compile o workspace com `.\run-mvp.ps1 -CompilarRos`. O build das interfaces ROS requer o MSVC Build Tools com o workload de C++. O launcher usa por padrão o manifesto em `C:\IsaacSim-ros_workspaces\jazzy_ws\pixi.toml`. Se a instalação estiver em outro local, passe `-ManifestoPixi` com o caminho do arquivo.
+
+Abra a cena e o console de mapeamento no mesmo terminal com `.\run-mvp.ps1 -Mapa Empilhadeiras -ModoRos mapping`. O launcher conecta o ROS ao roteador Zenoh da cena e usa o `platform.yaml` publicado pelo Isaac. No console, verifique o diagnóstico, habilite o movimento, abra o teclado com `m` e salve o mapa com `v` quando terminar. Use `q` para encerrar.
+
+Para usar o mesmo mapa numa missão, abra `.\run-mvp.ps1 -Mapa Empilhadeiras -ModoRos operation -MapaRos .\maps\fabrica\map.yaml`. Coloque a pose inicial no RViz antes de habilitar e siga o [guia de estações](missions.md).
+
+Se o launcher listar pacotes ausentes, complete as dependências do Nav2 e do SLAM Toolbox no ambiente Jazzy que o Pixi está usando. [Instalação nativa ROS 2 no Isaac Sim](https://docs.isaacsim.omniverse.nvidia.com/6.1.0/installation/install_ros.html)
+
+## Abrir somente a cena
 
 No Windows, use a instalação Isaac Sim e o ambiente Pixi Jazzy descritos no [guia do cenário](../robot-fabric-isaac/README.md). Na raiz, execute `.\run-mvp.ps1 -Mapa Empilhadeiras -SomentePlataforma`. Espere o log indicar que a cena está em Play. A pasta `runs` da sessão contém `platform.yaml`, `footprint.json`, `zenoh-endpoint.txt` e os logs do bridge e da odometria.
 
